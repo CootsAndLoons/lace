@@ -17,4 +17,14 @@ public class TodoItemServices
     {
         _todoRepo.Insert(todoItem);
     }
+
+    public IEnumerable<TodoItem> GetAll()
+    {
+        return _todoRepo.GetAll();
+    }
+
+    public TodoItem? GetTodoItem(int id)
+    {
+        return _todoRepo.GetTodoItem(id);
+    }
 }

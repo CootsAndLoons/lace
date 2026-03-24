@@ -20,5 +20,21 @@ public class TodoItemRepository
         }
 
     }
+    public IEnumerable<TodoItem> GetAll()
+    {
+        using (SqlConnection connection = new SqlConnection(_connectionString))
+        {
+            string cmd = "SELECT * FROM Task";
+            return connection.Query<TodoItem>(cmd);
+        }
+    }
+    public TodoItem? GetTodoItem(int id)
+    {
+        using (SqlConnection connection = new SqlConnection(_connectionString))
+        {
+            string cmd = "SELECT * FROM Task WHERE TaskID = @Id";
+            return connection.QueryFirstOrDefault<TodoItem>(cmd, new { Id = id });
+        }
+    }
 
 }

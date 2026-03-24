@@ -30,6 +30,38 @@
 </form>
 
 
+<table class="table">
+
+    <thead>
+        <tr>
+            <th scope="col">Title</th>
+            <th scope="col">Description</th>
+            <th scope="col">Due Date</th>
+            <th scope="col">Status</th>
+            <th scope="col">Created At</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (TodoItem todo in Model.TodoItems)
+        {
+            <tr>
+                <td>@todo.Title</td>
+                <td>@todo.Description</td>
+                <td>@todo.DueDate</td>
+                <td>@todo.Status</td>
+                <td>@todo.CreatedAt</td>
+                <td>
+                    <a asp-page="/Detail" asp-route-id="@todo.TaskId" class="btn btn-info">Details</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+
+
+
+
 @section Scripts {
     @{
         await Html.RenderPartialAsync("_ValidationScriptsPartial");
