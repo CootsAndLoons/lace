@@ -1,0 +1,37 @@
+﻿@page
+@using Lace.Models
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome</h1>
+</div>
+
+<form method="POST">
+    <input asp-for="TodoItem.Title" />
+    <span asp-validation-for="TodoItem.Title"></span>
+
+    <input asp-for="TodoItem.Description" />
+    <span asp-validation-for="TodoItem.Description"></span>
+
+    <input asp-for="TodoItem.DueDate" type="date" />
+    <span asp-validation-for="TodoItem.DueDate"></span>
+
+    <select asp-for="TodoItem.Status">
+        <option value="">-- Select Status --</option>
+        <option value="Pending">pending</option>
+        <option value="Completed">completed</option>
+    </select>
+    <span asp-validation-for="TodoItem.Status"></span>
+
+    <button type="submit">Submit</button>
+</form>
+
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

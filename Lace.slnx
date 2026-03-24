@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Lace.BAL/Lace.BAL.csproj" />
+  <Project Path="Lace.DAL/Lace.DAL.csproj" />
+  <Project Path="Lace.Model/Lace.Model.csproj" />
+  <Project Path="Lace/Lace.csproj" />
+</Solution>
