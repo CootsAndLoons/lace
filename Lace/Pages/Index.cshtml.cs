@@ -15,11 +15,9 @@ public class IndexModel : PageModel
 
     [BindProperty]
     public TodoItem TodoItem { get; set; }
-
-    public List<TodoItem> TodoItems { get; set; }
     public void OnGet()
     {
-        TodoItems = _todoItemServices.GetAll().ToList();
+
     }
 
     public IActionResult OnPost()
