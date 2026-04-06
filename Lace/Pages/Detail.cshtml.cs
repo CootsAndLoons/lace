@@ -20,5 +20,18 @@ namespace Lace
         {
             TodoItem = _todoItemServices.GetTodoItem(id);
         }
+
+        public IActionResult OnPostDelete(int id)
+        {
+            _todoItemServices.Delete(id);
+            return RedirectToPage("/Index");
+        }
+
+        public IActionResult OnPostEdit(TodoItem todoItem, int id)
+        {
+            todoItem.TodoTaskID = id;
+            _todoItemServices.Update(todoItem);
+            return RedirectToPage("/Index");
+        }
     }
 }

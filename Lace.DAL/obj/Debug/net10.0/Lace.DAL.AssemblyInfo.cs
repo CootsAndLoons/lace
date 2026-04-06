@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Lace.DAL")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ee9e8cd57ca8958a102155b7be4f245e6d6267bd")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3be8c5d8c6a96f7b87e733c5111c9cec78fe6fd0")]
 [assembly: System.Reflection.AssemblyProductAttribute("Lace.DAL")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Lace.DAL")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

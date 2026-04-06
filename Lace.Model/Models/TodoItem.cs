@@ -4,9 +4,15 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Lace.Models;
 
+public enum Status
+{
+    Pending,
+    Completed
+}
+
 public partial class TodoItem
 {
-    public int TaskId { get; set; }
+    public int TodoTaskID { get; set; }
     [Required]
     public string Title { get; set; } = null!;
 
@@ -14,7 +20,7 @@ public partial class TodoItem
 
     public DateTime? DueDate { get; set; }
     [Required]
-    public string Status { get; set; } = null!;
+    public Status Status { get; set; }
     [Required]
     public DateTime CreatedAt { get; set; }
 }

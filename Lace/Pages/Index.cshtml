@@ -1,24 +1,23 @@
 ﻿@page
-@using Lace.Models
 @model IndexModel
 @{
     ViewData["Title"] = "Home page";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-</div>
-
 <form method="POST">
+    <label asp-for="TodoItem.Title"></label>
     <input asp-for="TodoItem.Title" />
     <span asp-validation-for="TodoItem.Title"></span>
 
+    <label asp-for="TodoItem.Description"></label>
     <input asp-for="TodoItem.Description" />
     <span asp-validation-for="TodoItem.Description"></span>
 
+    <label asp-for="TodoItem.DueDate"></label>
     <input asp-for="TodoItem.DueDate" type="date" />
     <span asp-validation-for="TodoItem.DueDate"></span>
 
+    <label asp-for="TodoItem.Status"></label>
     <select asp-for="TodoItem.Status">
         <option value="">-- Select Status --</option>
         <option value="Pending">pending</option>
@@ -29,9 +28,7 @@
     <button type="submit">Submit</button>
 </form>
 
-
 <table class="table">
-
     <thead>
         <tr>
             <th scope="col">Title</th>
@@ -42,7 +39,7 @@
         </tr>
     </thead>
     <tbody>
-        @foreach (TodoItem todo in Model.TodoItems)
+        @foreach (Models.TodoItem todo in Model.TodoItems)
         {
             <tr>
                 <td>@todo.Title</td>
@@ -51,15 +48,12 @@
                 <td>@todo.Status</td>
                 <td>@todo.CreatedAt</td>
                 <td>
-                    <a asp-page="/Detail" asp-route-id="@todo.TaskId" class="btn btn-info">Details</a>
+                    <a asp-page="/Detail" asp-route-id="@todo.TodoTaskID" class="btn btn-warning">Edit</a>
                 </td>
             </tr>
         }
     </tbody>
 </table>
-
-
-
 
 
 @section Scripts {

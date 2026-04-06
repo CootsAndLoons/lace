@@ -1,4 +1,5 @@
-﻿using Lace.DAL;
+﻿using Dapper;
+using Lace.DAL;
 using Lace.Models;
 
 namespace Lace.BAL;
@@ -27,4 +28,16 @@ public class TodoItemServices
     {
         return _todoRepo.GetTodoItem(id);
     }
+
+    public void Delete(int id)
+    {
+        _todoRepo.DeleteItem(id);
+    }
+
+    public void Update(TodoItem todoItem)
+    {
+        _todoRepo.UpdateItem(todoItem);
+    }
+
+
 }

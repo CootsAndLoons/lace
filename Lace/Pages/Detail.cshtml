@@ -1,11 +1,28 @@
 ﻿@page "{id:int}"
+@using Lace.Models
 @model Lace.DetailModel
 @{
 
     ViewData["Title"] = "Detail";
 }
 
-<h2>@Model.TodoItem.Title</h2>
-<p>@Model.TodoItem.Description</p>
-<p>@Model.TodoItem.DueDate</p>
-<p>@Model.TodoItem.Status</p>
+<form method="POST">
+    <input asp-for="TodoItem.Title" />
+    <span asp-validation-for="TodoItem.Title">@Model.TodoItem.Title</span>
+
+    <input asp-for="TodoItem.Description" />
+    <span asp-validation-for="TodoItem.Description">@Model.TodoItem.Description</span>
+
+    <input asp-for="TodoItem.DueDate" type="date" />
+    <span asp-validation-for="TodoItem.DueDate"></span>
+
+    <select asp-for="TodoItem.Status">
+        <option value="">-- Select Status --</option>
+        <option value="Pending">pending</option>
+        <option value="Completed">completed</option>
+    </select>
+    <span asp-validation-for="TodoItem.Status"></span>
+
+    <button type="submit" class="btn btn-danger" asp-page-handler="Delete">Delete</button>
+    <button type="submit" class="btn btn-secondary" asp-page-handler="Edit">Edit</button>
+</form>
