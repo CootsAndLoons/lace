@@ -1,9 +1,10 @@
 {
   "version": 2,
-  "dgSpecHash": "P6fpRWJvVh8=",
+  "dgSpecHash": "aV2xRhTgacg=",
   "success": true,
   "projectFilePath": "/Users/wzebe/Projects/active/IndividualProject/Lace.DAL/Lace.DAL.csproj",
   "expectedPackageFiles": [
+    "/Users/wzebe/.nuget/packages/bcrypt.net-next/4.1.0/bcrypt.net-next.4.1.0.nupkg.sha512",
     "/Users/wzebe/.nuget/packages/dapper/2.1.72/dapper.2.1.72.nupkg.sha512",
     "/Users/wzebe/.nuget/packages/microsoft.bcl.cryptography/9.0.13/microsoft.bcl.cryptography.9.0.13.nupkg.sha512",
     "/Users/wzebe/.nuget/packages/microsoft.data.sqlclient/7.0.0/microsoft.data.sqlclient.7.0.0.nupkg.sha512",

@@ -1,6 +1,7 @@
 /Users/wzebe/Projects/active/IndividualProject/Lace.Model/bin/Debug/net10.0/Lace.Model.deps.json
 /Users/wzebe/Projects/active/IndividualProject/Lace.Model/bin/Debug/net10.0/Lace.Model.dll
 /Users/wzebe/Projects/active/IndividualProject/Lace.Model/bin/Debug/net10.0/Lace.Model.pdb
+/Users/wzebe/Projects/active/IndividualProject/Lace.Model/obj/Debug/net10.0/Lace.Model.csproj.AssemblyReference.cache
 /Users/wzebe/Projects/active/IndividualProject/Lace.Model/obj/Debug/net10.0/Lace.Model.GeneratedMSBuildEditorConfig.editorconfig
 /Users/wzebe/Projects/active/IndividualProject/Lace.Model/obj/Debug/net10.0/Lace.Model.AssemblyInfoInputs.cache
 /Users/wzebe/Projects/active/IndividualProject/Lace.Model/obj/Debug/net10.0/Lace.Model.AssemblyInfo.cs

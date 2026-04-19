@@ -1,8 +1,10 @@
 {
   "version": 2,
-  "dgSpecHash": "/geUOPcL8K4=",
+  "dgSpecHash": "9PUIE5jZMk0=",
   "success": true,
   "projectFilePath": "/Users/wzebe/Projects/active/IndividualProject/Lace.Model/Lace.Model.csproj",
-  "expectedPackageFiles": [],
+  "expectedPackageFiles": [
+    "/Users/wzebe/.nuget/packages/bcrypt.net-next/4.1.0/bcrypt.net-next.4.1.0.nupkg.sha512"
+  ],
   "logs": []
 }
