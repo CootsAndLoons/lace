@@ -1,0 +1,16 @@
+﻿@page
+@model Lace.Pages.LoginModel
+@{
+}
+
+<form method="POST">
+    <div class="mb-3">
+        <label asp-for="UserLogin.Email">Email address</label>
+        <input type="email" asp-for="UserLogin.Email" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="UserLogin.Password">Password</label>
+        <input type="password" asp-for="UserLogin.Password" />
+    </div>
+    <button type="submit" class="btn btn-primary">Submit</button>
+</form>

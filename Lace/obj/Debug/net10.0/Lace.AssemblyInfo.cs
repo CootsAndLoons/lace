@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Lace")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3be8c5d8c6a96f7b87e733c5111c9cec78fe6fd0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1e3dd4551476a8b1037292f929664cad08b9415d")]
 [assembly: System.Reflection.AssemblyProductAttribute("Lace")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Lace")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

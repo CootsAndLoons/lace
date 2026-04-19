@@ -1,0 +1,21 @@
+﻿@page
+@model Lace.Pages.RegisterModel
+@{
+}
+
+<form method="POST">
+    <div class="mb-3">
+        <label asp-for="UserRegister.Email">Email address</label>
+        <input type="email" asp-for="UserRegister.Email" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="UserRegister.Password">Password</label>
+        <input type="password" asp-for="UserRegister.Password" />
+    </div>
+    <input type="hidden" asp-for="UserRegister.isExtended" id="isExtended" />
+    <button type="button" onclick="document.getElementById('isExtended').value = true; this.form.submit()">
+        Register as Extended
+    </button>
+    <script>Console.Log("Submitted")</script>
+    <button type="submit" class="btn btn-primary">Submit</button>
+</form>

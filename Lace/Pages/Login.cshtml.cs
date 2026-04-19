@@ -1,0 +1,38 @@
+using System.Security.Claims;
+using Lace.Model.Users;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+
+namespace Lace.Pages
+{
+    public class LoginModel : PageModel
+    {
+        public LoginModel()
+        {
+
+        }
+        [BindProperty]
+        public LoginDTO UserLogin { get; set; }
+        public void OnGet()
+        {
+        }
+
+        public IActionResult OnPost()
+        {
+            if (!ModelState.IsValid)
+                return Page();
+
+
+            List<Claim> claims = new();
+            claims.Add(new Claim(ClaimTypes.Email, UserLogin.Email));
+            claims.Add(new Claim("id", "1"));
+
+            var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+            HttpContext.SignInAsync(new ClaimsPrincipal(claimsIdentity));
+
+            return RedirectToPage("/Index");
+        }
+    }
+}

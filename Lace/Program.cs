@@ -1,17 +1,23 @@
 using Lace.BAL;
 using Lace.DAL;
+using Microsoft.AspNetCore.Authentication.Cookies;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorPages();
-/*
-var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
-builder.Services.AddScoped(sp =>
-    new TodoItemRepository(connectionString));
-*/
+
+builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme).AddCookie(options =>
+{
+    options.LoginPath = new PathString("/Login");
+    options.AccessDeniedPath = new PathString("/");
+});
+
 builder.Services.AddScoped<TodoItemServices>();
 builder.Services.AddScoped<TodoItemRepository>();
+builder.Services.AddScoped<UserRepository>();
+builder.Services.AddScoped<UserService>();
+builder.Services.AddScoped<IDatabaseFactory, MSSQLProduct>();
 
 var app = builder.Build();
 
@@ -27,6 +33,7 @@ app.UseHttpsRedirection();
 
 app.UseRouting();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapStaticAssets();

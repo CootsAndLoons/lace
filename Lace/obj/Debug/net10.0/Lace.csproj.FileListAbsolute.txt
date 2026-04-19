@@ -224,3 +224,4 @@
 /Users/wzebe/Projects/active/IndividualProject/Lace/bin/Debug/net10.0/Lace.DAL.pdb
 /Users/wzebe/Projects/active/IndividualProject/Lace/bin/Debug/net10.0/Lace.BAL.dll
 /Users/wzebe/Projects/active/IndividualProject/Lace/bin/Debug/net10.0/Lace.BAL.pdb
+/Users/wzebe/Projects/active/IndividualProject/Lace/bin/Debug/net10.0/BCrypt.Net-Next.dll
