@@ -22,7 +22,7 @@ public class UserRepository
         {
             user.Email,
             user.PasswordHash,
-            DateOfBirth = extendedUser?.DateOfBirth.ToDateTime(TimeOnly.MinValue),
+            DateOfBirth = extendedUser?.DateOfBirth?.ToDateTime(TimeOnly.MinValue),
             extendedUser?.Location,
             extendedUser?.Occupation,
             CommunicationPreference = extendedUser?.ComPreference.ToString()

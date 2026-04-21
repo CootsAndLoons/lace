@@ -14,19 +14,15 @@ public class UserService
 
     public async Task Insert(RegisterDTO registerUser)
     {
-        if (registerUser.isExtended != true)
+        var user = new ExtendedUser
         {
-            var user = new NormalUser
-            {
-                Email = registerUser.Email,
-                PasswordHash = User.HashPassword(registerUser.Password)
-            };
-            await _userRepo.Insert(user);
-
-        }
-
-
+            Email = registerUser.Email,
+            PasswordHash = User.HashPassword(registerUser.Password),
+            DateOfBirth = registerUser.DateOfBirth,
+            Location = registerUser.Location,
+            Occupation = registerUser.Occupation,
+            ComPreference = registerUser.ComPreference
+        };
+        await _userRepo.Insert(user);
     }
-
-
 }

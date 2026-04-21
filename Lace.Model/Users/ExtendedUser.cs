@@ -11,8 +11,8 @@ public enum CommunicationPreference
 }
 public class ExtendedUser : User
 {
-    public DateOnly DateOfBirth { get; set; }
-    public string Location { get; set; }
-    public string Occupation { get; set; }
-    public CommunicationPreference ComPreference { get; set; }
+    public DateOnly? DateOfBirth { get; set; }
+    public string? Location { get; set; }
+    public string? Occupation { get; set; }
+    public CommunicationPreference? ComPreference { get; set; }
 }
