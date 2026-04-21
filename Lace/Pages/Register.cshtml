@@ -1,4 +1,5 @@
 ﻿@page
+@using Lace.Model.Users
 @model Lace.Pages.RegisterModel
 @{
 }
@@ -12,10 +13,23 @@
         <label asp-for="UserRegister.Password">Password</label>
         <input type="password" asp-for="UserRegister.Password" />
     </div>
-    <input type="hidden" asp-for="UserRegister.isExtended" id="isExtended" />
-    <button type="button" onclick="document.getElementById('isExtended').value = true; this.form.submit()">
-        Register as Extended
-    </button>
-    <script>Console.Log("Submitted")</script>
+    <div class="mb-3">
+        <label asp-for="UserRegister.DateOfBirth">Date of birth</label>
+        <input type="date" asp-for="UserRegister.DateOfBirth" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="UserRegister.Location">Location</label>
+        <input type="text" asp-for="UserRegister.Location" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="UserRegister.Occupation">Occupation</label>
+        <input type="text" asp-for="UserRegister.Occupation" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="UserRegister.ComPreference">Communication Preference</label>
+        <!-- Tag helper, I didn't know this exsisted! -->
+        <select asp-for="UserRegister.ComPreference" asp-items="Html.GetEnumSelectList<CommunicationPreference>()">
+        </select>
+    </div>
     <button type="submit" class="btn btn-primary">Submit</button>
 </form>

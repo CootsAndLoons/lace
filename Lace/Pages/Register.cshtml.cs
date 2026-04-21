@@ -20,9 +20,6 @@ namespace Lace.Pages
         }
         public async Task<IActionResult> OnPost()
         {
-            Console.WriteLine("-------------------------------------");
-            Console.WriteLine(UserRegister.isExtended);
-            Console.WriteLine("-------------------------------------");
             await _userService.Insert(UserRegister);
             return RedirectToPage("/Index");
         }
