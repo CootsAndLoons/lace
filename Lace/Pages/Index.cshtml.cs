@@ -1,10 +1,12 @@
 using Lace.BAL;
 using Lace.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace Lace.Pages;
 
+[Authorize]
 public class IndexModel : PageModel
 {
     private readonly TodoItemServices _todoItemServices;
