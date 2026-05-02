@@ -1,4 +1,5 @@
 ﻿using Dapper;
+using Lace.BAL;
 using Lace.Models;
 using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Configuration;
@@ -6,7 +7,7 @@ using Microsoft.VisualBasic;
 
 namespace Lace.DAL;
 
-public class TodoItemRepository
+public class TodoItemRepository : ITodoItemRepository
 {
     private readonly IDatabaseFactory _databaseFactory;
     public TodoItemRepository(IDatabaseFactory databaseFactory)
@@ -14,41 +15,35 @@ public class TodoItemRepository
         _databaseFactory = databaseFactory;
     }
 
-    public async void Insert(TodoItem todoItem)
+    public async Task Insert(TodoItem todoItem)
     {
         using var connection = _databaseFactory.GetConnection();
         string cmd = "INSERT INTO TodoTask (Title, Description, DueDate, Status, CreatedAt) VALUES (@Title, @Description, @DueDate, @Status, @CreatedAt)";
-        connection.Execute(cmd, todoItem);
+        await connection.ExecuteAsync(cmd, todoItem);
     }
-    public IEnumerable<TodoItem> GetAll()
+    public async Task<IEnumerable<TodoItem>> GetAll()
     {
         using var connection = _databaseFactory.GetConnection();
         string cmd = "SELECT * FROM TodoTask";
-        return connection.Query<TodoItem>(cmd);
+        return await connection.QueryAsync<TodoItem>(cmd);
     }
-    public TodoItem? GetTodoItem(int id)
+    public async Task<TodoItem?> GetTodoItem(int id)
     {
         using var connection = _databaseFactory.GetConnection();
         string cmd = "SELECT * FROM TodoTask WHERE TodoTaskID = @Id";
-        return connection.QueryFirstOrDefault<TodoItem>(cmd, new { Id = id });
+        return await connection.QueryFirstOrDefaultAsync<TodoItem>(cmd, new { Id = id });
     }
-    public void DeleteItem(int id)
+    public async Task DeleteItem(int id)
     {
         using var connection = _databaseFactory.GetConnection();
         string cmd = "DELETE FROM TodoTask WHERE TodoTaskID = @Id";
-        connection.Execute(cmd, new { Id = id });
+        await connection.ExecuteAsync(cmd, new { Id = id });
     }
-    public void UpdateItem(TodoItem todoItem)
+    public async Task UpdateItem(TodoItem todoItem)
     {
         using var connection = _databaseFactory.GetConnection();
         string cmd = $"UPDATE TodoTask SET Title = @Title, Description = @Description, DueDate = @DueDate, Status = @Status WHERE TodoTaskID = @Id";
-        connection.Execute(cmd, new { Title = todoItem.Title, Description = todoItem.Description, DueDate = todoItem.DueDate, Status = todoItem.Status, Id = todoItem.TodoTaskID });
+        await connection.ExecuteAsync(cmd, new { Title = todoItem.Title, Description = todoItem.Description, DueDate = todoItem.DueDate, Status = todoItem.Status, Id = todoItem.TodoTaskID });
 
-    }
-    public IEnumerable<TodoItem> GetAllTest()
-    {
-        using var connection = _databaseFactory.GetConnection();
-        string cmd = "SELECT * FROM TodoTask";
-        return connection.Query<TodoItem>(cmd);
     }
 }

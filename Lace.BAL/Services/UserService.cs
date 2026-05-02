@@ -1,13 +1,12 @@
 
-using Lace.DAL;
 using Lace.Model.Users;
 
 namespace Lace.BAL;
 
 public class UserService
 {
-    private readonly UserRepository _userRepo;
-    public UserService(UserRepository userRepository)
+    private readonly IUserRepository _userRepo;
+    public UserService(IUserRepository userRepository)
     {
         _userRepo = userRepository;
     }

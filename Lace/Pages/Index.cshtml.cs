@@ -19,18 +19,19 @@ public class IndexModel : PageModel
     public TodoItem TodoItem { get; set; }
 
     public List<TodoItem> TodoItems { get; set; }
-    public void OnGet()
+    public async Task OnGet()
     {
-        TodoItems = _todoItemServices.GetAll().ToList();
+        var items = await _todoItemServices.GetAll();
+        TodoItems = items.ToList();
     }
 
-    public IActionResult OnPost()
+    public async Task<IActionResult> OnPost()
     {
         if (!ModelState.IsValid)
             return Page();
 
         TodoItem.CreatedAt = DateTime.Now;
-        _todoItemServices.Insert(TodoItem);
+        await _todoItemServices.Insert(TodoItem);
 
         return RedirectToPage();
     }

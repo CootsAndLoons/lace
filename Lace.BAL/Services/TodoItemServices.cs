@@ -1,42 +1,40 @@
-﻿using Dapper;
-using Lace.DAL;
-using Lace.Models;
+﻿using Lace.Models;
 
 namespace Lace.BAL;
 
 public class TodoItemServices
 {
 
-    private readonly TodoItemRepository _todoRepo;
+    private readonly ITodoItemRepository _todoRepo;
 
-    public TodoItemServices(TodoItemRepository todoItemRepository)
+    public TodoItemServices(ITodoItemRepository todoItemRepository)
     {
         _todoRepo = todoItemRepository;
     }
 
-    public void Insert(TodoItem todoItem)
+    public async Task Insert(TodoItem todoItem)
     {
-        _todoRepo.Insert(todoItem);
+        await _todoRepo.Insert(todoItem);
     }
 
-    public IEnumerable<TodoItem> GetAll()
+    public async Task<IEnumerable<TodoItem>> GetAll()
     {
-        return _todoRepo.GetAll();
+        return await _todoRepo.GetAll();
     }
 
-    public TodoItem? GetTodoItem(int id)
+    public async Task<TodoItem?> GetTodoItem(int id)
     {
-        return _todoRepo.GetTodoItem(id);
+        return await _todoRepo.GetTodoItem(id);
     }
 
-    public void Delete(int id)
+    public async Task Delete(int id)
     {
-        _todoRepo.DeleteItem(id);
+        await _todoRepo.DeleteItem(id);
     }
 
-    public void Update(TodoItem todoItem)
+    public async Task Update(TodoItem todoItem)
     {
-        _todoRepo.UpdateItem(todoItem);
+        await _todoRepo.UpdateItem(todoItem);
     }
 
 

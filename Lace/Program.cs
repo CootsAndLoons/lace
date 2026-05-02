@@ -14,8 +14,8 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
 });
 
 builder.Services.AddScoped<TodoItemServices>();
-builder.Services.AddScoped<TodoItemRepository>();
-builder.Services.AddScoped<UserRepository>();
+builder.Services.AddScoped<ITodoItemRepository, TodoItemRepository>();
+builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<UserService>();
 builder.Services.AddScoped<IDatabaseFactory, MSSQLProduct>();
 

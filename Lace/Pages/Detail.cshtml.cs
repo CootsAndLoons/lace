@@ -16,21 +16,21 @@ namespace Lace
 
         public TodoItem TodoItem { get; set; }
 
-        public void OnGet(int id)
+        public async Task OnGet(int id)
         {
-            TodoItem = _todoItemServices.GetTodoItem(id);
+            TodoItem = await _todoItemServices.GetTodoItem(id);
         }
 
-        public IActionResult OnPostDelete(int id)
+        public async Task<IActionResult> OnPostDelete(int id)
         {
-            _todoItemServices.Delete(id);
+            await _todoItemServices.Delete(id);
             return RedirectToPage("/Index");
         }
 
-        public IActionResult OnPostEdit(TodoItem todoItem, int id)
+        public async Task<IActionResult> OnPostEdit(TodoItem todoItem, int id)
         {
             todoItem.TodoTaskID = id;
-            _todoItemServices.Update(todoItem);
+            await _todoItemServices.Update(todoItem);
             return RedirectToPage("/Index");
         }
     }

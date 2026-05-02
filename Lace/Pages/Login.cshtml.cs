@@ -19,7 +19,7 @@ namespace Lace.Pages
         {
         }
 
-        public IActionResult OnPost()
+        public async Task<IActionResult> OnPostAsync()
         {
             if (!ModelState.IsValid)
                 return Page();
@@ -30,7 +30,7 @@ namespace Lace.Pages
             claims.Add(new Claim("id", "1"));
 
             var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
-            HttpContext.SignInAsync(new ClaimsPrincipal(claimsIdentity));
+            await HttpContext.SignInAsync(new ClaimsPrincipal(claimsIdentity));
 
             return RedirectToPage("/Index");
         }

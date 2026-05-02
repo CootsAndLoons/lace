@@ -1,10 +1,11 @@
 using System;
 using Dapper;
+using Lace.BAL;
 using Lace.Model.Users;
 
 namespace Lace.DAL;
 
-public class UserRepository
+public class UserRepository : IUserRepository
 {
     private readonly IDatabaseFactory _databaseFactory;
     public UserRepository(IDatabaseFactory databaseFactory)

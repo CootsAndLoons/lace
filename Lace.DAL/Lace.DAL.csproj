@@ -14,6 +14,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Lace.Model\Lace.Model.csproj" />
+    <ProjectReference Include="..\Lace.BAL\Lace.BAL.csproj" />
   </ItemGroup>
 
 </Project>
