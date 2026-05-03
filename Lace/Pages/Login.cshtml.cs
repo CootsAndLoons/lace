@@ -1,5 +1,5 @@
 using System.Security.Claims;
-using Lace.Model.Users;
+using Lace.Domain.Users;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Mvc;

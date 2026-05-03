@@ -1,5 +1,5 @@
-using Lace.BAL;
-using Lace.Models;
+using Lace.BLL;
+using Lace.Domain.Todo;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
