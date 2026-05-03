@@ -1,7 +1,7 @@
 using System;
-using Lace.Model.Users;
+using Lace.Domain.Users;
 
-namespace Lace.Model.Todo;
+namespace Lace.Domain.Todo;
 
 public class TodoList
 {

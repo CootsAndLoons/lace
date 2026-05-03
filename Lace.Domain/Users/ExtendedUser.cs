@@ -1,6 +1,6 @@
 using System;
 
-namespace Lace.Model.Users;
+namespace Lace.Domain.Users;
 
 public enum CommunicationPreference
 {

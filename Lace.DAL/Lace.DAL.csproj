@@ -13,8 +13,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Lace.Model\Lace.Model.csproj" />
-    <ProjectReference Include="..\Lace.BAL\Lace.BAL.csproj" />
+    <ProjectReference Include="..\Lace.Domain\Lace.Domain.csproj" />
+    <ProjectReference Include="..\Lace.BLL\Lace.BLL.csproj" />
   </ItemGroup>
 
 </Project>

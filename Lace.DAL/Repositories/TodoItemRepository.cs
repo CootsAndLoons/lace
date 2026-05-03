@@ -1,6 +1,6 @@
 ﻿using Dapper;
-using Lace.BAL;
-using Lace.Models;
+using Lace.BLL;
+using Lace.Domain.Todo;
 using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Configuration;
 using Microsoft.VisualBasic;

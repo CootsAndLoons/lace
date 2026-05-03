@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 
-namespace Lace.Models;
+namespace Lace.Domain.Todo;
 
 public enum Status
 {

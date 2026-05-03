@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace Lace.Model.Users;
+namespace Lace.Domain.Users;
 
 public record class RegisterDTO
 {

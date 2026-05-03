@@ -1,7 +1,7 @@
 using System;
 using System.ComponentModel.DataAnnotations;
 using BCryptTool = BCrypt.Net.BCrypt;
-namespace Lace.Model.Users;
+namespace Lace.Domain.Users;
 
 public abstract class User
 {

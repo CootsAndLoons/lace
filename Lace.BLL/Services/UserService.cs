@@ -1,7 +1,7 @@
 
-using Lace.Model.Users;
+using Lace.Domain.Users;
 
-namespace Lace.BAL;
+namespace Lace.BLL;
 
 public class UserService
 {

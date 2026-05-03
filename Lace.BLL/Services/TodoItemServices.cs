@@ -1,6 +1,6 @@
-﻿using Lace.Models;
+﻿using Lace.Domain.Todo;
 
-namespace Lace.BAL;
+namespace Lace.BLL;
 
 public class TodoItemServices
 {

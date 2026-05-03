@@ -1,7 +1,7 @@
 using System;
 using Dapper;
-using Lace.BAL;
-using Lace.Model.Users;
+using Lace.BLL;
+using Lace.Domain.Users;
 
 namespace Lace.DAL;
 
