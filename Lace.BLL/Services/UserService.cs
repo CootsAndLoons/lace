@@ -24,4 +24,8 @@ public class UserService
         };
         await _userRepo.Insert(user);
     }
+    public async Task<ExtendedUser> Read(int id)
+    {
+        return await _userRepo.Read(id);
+    }
 }

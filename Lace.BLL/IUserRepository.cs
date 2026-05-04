@@ -6,4 +6,7 @@ namespace Lace.BLL;
 public interface IUserRepository
 {
     public Task Insert(User user);
+    public Task Delete(int id);
+    public Task Update(ExtendedUser user);
+    public Task<ExtendedUser> Read(int id);
 }

@@ -29,4 +29,31 @@ public class UserRepository : IUserRepository
             CommunicationPreference = extendedUser?.ComPreference.ToString()
         });
     }
+    public async Task Delete(int id)
+    {
+        using var connection = _databaseFactory.GetConnection();
+        string cmd = "DELETE FROM UserTable WHERE UserID = @Id";
+
+        await connection.ExecuteAsync(cmd, new { Id = id });
+    }
+    public async Task Update(ExtendedUser user)
+    {
+        using var connection = _databaseFactory.GetConnection();
+        string cmd = "UPDATE UserTable SET Email = @Email, DateOfBirth = @DateOfBirth, Location = @Location, Occupation = @Occupation, CommunicationPreference = @CommunicationPreference";
+
+        await connection.ExecuteAsync(cmd, new
+        {
+            Email = user.Email,
+            DateOfBirth = user.DateOfBirth,
+            Location = user.Location,
+            Occupation = user.Occupation,
+            CommunicationPreference = user.ComPreference
+        });
+    }
+    public async Task<ExtendedUser> Read(int id)
+    {
+        using var connection = _databaseFactory.GetConnection();
+        string cmd = "SELECT * FROM UserTable WHERE UserID = @Id";
+        return await connection.QueryFirstOrDefaultAsync<ExtendedUser>(cmd, new { Id = id });
+    }
 }
