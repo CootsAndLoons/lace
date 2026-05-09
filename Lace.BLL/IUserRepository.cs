@@ -9,4 +9,5 @@ public interface IUserRepository
     public Task Delete(int id);
     public Task Update(ExtendedUser user);
     public Task<ExtendedUser> Read(int id);
+    public Task<int> CheckEmail(string email);
 }

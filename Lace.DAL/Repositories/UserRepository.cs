@@ -56,4 +56,12 @@ public class UserRepository : IUserRepository
         string cmd = "SELECT * FROM UserTable WHERE UserID = @Id";
         return await connection.QueryFirstOrDefaultAsync<ExtendedUser>(cmd, new { Id = id });
     }
+    public async Task<int> CheckEmail(string email)
+    {
+        using var connection = _databaseFactory.GetConnection();
+        string cmd = "SELECT COUNT(Email) FROM UserTable WHERE Email = @Email";
+        int count = await connection.QueryFirstAsync<int>(cmd, new { Email = email });
+        Console.WriteLine(count);
+        return count;
+    }
 }

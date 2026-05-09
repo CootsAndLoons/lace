@@ -28,4 +28,12 @@ public class UserService
     {
         return await _userRepo.Read(id);
     }
+    public async Task<bool> CheckEmail(string email)
+    {
+        if (await _userRepo.CheckEmail(email) > 0)
+        {
+            return false;
+        }
+        return true;
+    }
 }

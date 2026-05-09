@@ -21,6 +21,14 @@ namespace Lace.Pages
         }
         public async Task<IActionResult> OnPost()
         {
+            if (!await _userService.CheckEmail(UserRegister.Email))
+            {
+                //add notifications, errors
+                Console.WriteLine("----------------------");
+                Console.WriteLine("This email is taken!");
+                Console.WriteLine("----------------------");
+                return Page();
+            }
             await _userService.Insert(UserRegister);
             return RedirectToPage("/Index");
         }
