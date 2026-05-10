@@ -15,9 +15,9 @@ public abstract class User
         return BCryptTool.HashPassword(password);
     }
 
-    public bool VerifyPassword(string password)
+    public static async Task<bool> VerifyPassword(string password, string hashedPsswd)
     {
-        if (!BCryptTool.Verify(password, PasswordHash))
+        if (!BCryptTool.Verify(password, hashedPsswd))
         {
             return false;
         }

@@ -36,4 +36,19 @@ public class UserService
         }
         return true;
     }
+    public async Task Delete(int id)
+    {
+        await _userRepo.Delete(id);
+    }
+    public async Task Update(ExtendedUser user)
+    {
+        await _userRepo.Update(user);
+    }
+    public async Task<string> CheckLoginCredentials(string email, string password)
+    {
+        LoginResultDTO loginResult = await _userRepo.GetUserIDAndPasswordHash(email);
+        if (loginResult is null || !await User.VerifyPassword(password, loginResult.PasswordHash))
+            return "0";
+        return Convert.ToString(loginResult.UserID);
+    }
 }

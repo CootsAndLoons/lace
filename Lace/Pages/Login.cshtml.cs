@@ -1,4 +1,5 @@
 using System.Security.Claims;
+using Lace.BLL;
 using Lace.Domain.Users;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
@@ -9,12 +10,13 @@ namespace Lace.Pages
 {
     public class LoginModel : PageModel
     {
-        public LoginModel()
+        private readonly UserService _userService;
+        public LoginModel(UserService userService)
         {
-
+            _userService = userService;
         }
         [BindProperty]
-        public LoginDTO UserLogin { get; set; }
+        public required LoginDTO UserLogin { get; set; }
         public void OnGet()
         {
         }
@@ -24,13 +26,20 @@ namespace Lace.Pages
             if (!ModelState.IsValid)
                 return Page();
 
+            string userID = await _userService.CheckLoginCredentials(UserLogin.Email, UserLogin.Password);
+            if (userID == "0")
+            {
+                Console.WriteLine("wrong credentials");
+                //handle with alerts
+                return Page();
+            }
 
             List<Claim> claims = new();
             claims.Add(new Claim(ClaimTypes.Email, UserLogin.Email));
-            claims.Add(new Claim("id", "1"));
+            claims.Add(new Claim("id", userID));
 
-            var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
-            await HttpContext.SignInAsync(new ClaimsPrincipal(claimsIdentity));
+            var claimsidentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+            await HttpContext.SignInAsync(new ClaimsPrincipal(claimsidentity));
 
             return RedirectToPage("/Index");
         }

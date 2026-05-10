@@ -50,7 +50,7 @@ public class UserRepository : IUserRepository
             CommunicationPreference = user.ComPreference
         });
     }
-    public async Task<ExtendedUser> Read(int id)
+    public async Task<ExtendedUser?> Read(int id)
     {
         using var connection = _databaseFactory.GetConnection();
         string cmd = "SELECT * FROM UserTable WHERE UserID = @Id";
@@ -61,7 +61,12 @@ public class UserRepository : IUserRepository
         using var connection = _databaseFactory.GetConnection();
         string cmd = "SELECT COUNT(Email) FROM UserTable WHERE Email = @Email";
         int count = await connection.QueryFirstAsync<int>(cmd, new { Email = email });
-        Console.WriteLine(count);
         return count;
+    }
+    public async Task<LoginResultDTO?> GetUserIDAndPasswordHash(string email)
+    {
+        using var connection = _databaseFactory.GetConnection();
+        string cmd = "SELECT UserID, PasswordHash FROM UserTable WHERE Email = @Email";
+        return await connection.QueryFirstOrDefaultAsync<LoginResultDTO?>(cmd, new { @Email = email });
     }
 }

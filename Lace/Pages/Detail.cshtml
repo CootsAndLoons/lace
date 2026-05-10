@@ -8,10 +8,10 @@
 
 <form method="POST">
     <input asp-for="TodoItem.Title" />
-    <span asp-validation-for="TodoItem.Title">@Model.TodoItem.Title</span>
+    <span asp-validation-for="TodoItem.Title"></span>
 
     <input asp-for="TodoItem.Description" />
-    <span asp-validation-for="TodoItem.Description">@Model.TodoItem.Description</span>
+    <span asp-validation-for="TodoItem.Description"></span>
 
     <input asp-for="TodoItem.DueDate" type="date" />
     <span asp-validation-for="TodoItem.DueDate"></span>
