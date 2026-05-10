@@ -18,14 +18,14 @@ public class TodoItemRepository : ITodoItemRepository
     public async Task Insert(TodoItem todoItem)
     {
         using var connection = _databaseFactory.GetConnection();
-        string cmd = "INSERT INTO TodoTask (Title, Description, DueDate, Status, CreatedAt) VALUES (@Title, @Description, @DueDate, @Status, @CreatedAt)";
+        string cmd = "INSERT INTO TodoTask (Title, Description, DueDate, Status, CreatedAt, UserId) VALUES (@Title, @Description, @DueDate, @Status, @CreatedAt, @UserID)";
         await connection.ExecuteAsync(cmd, todoItem);
     }
-    public async Task<IEnumerable<TodoItem>> GetAll()
+    public async Task<IEnumerable<TodoItem>> GetTasks(int id)
     {
         using var connection = _databaseFactory.GetConnection();
-        string cmd = "SELECT * FROM TodoTask";
-        return await connection.QueryAsync<TodoItem>(cmd);
+        string cmd = "SELECT * FROM TodoTask WHERE UserID = @Id";
+        return await connection.QueryAsync<TodoItem>(cmd, new { @Id = id });
     }
     public async Task<TodoItem?> GetTodoItem(int id)
     {

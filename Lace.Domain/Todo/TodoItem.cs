@@ -23,4 +23,6 @@ public partial class TodoItem
     public Status Status { get; set; }
     [Required]
     public DateTime CreatedAt { get; set; }
+    [Required]
+    public int UserID { get; set; }
 }

@@ -31,7 +31,7 @@ namespace Lace
         {
             todoItem.TodoTaskID = id;
             await _todoItemServices.Update(todoItem);
-            return RedirectToPage("/Index");
+            return RedirectToPage("/App");
         }
     }
 }

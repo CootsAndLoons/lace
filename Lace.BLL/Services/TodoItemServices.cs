@@ -17,9 +17,9 @@ public class TodoItemServices
         await _todoRepo.Insert(todoItem);
     }
 
-    public async Task<IEnumerable<TodoItem>> GetAll()
+    public async Task<IEnumerable<TodoItem>> GetTasks(int id)
     {
-        return await _todoRepo.GetAll();
+        return await _todoRepo.GetTasks(id);
     }
 
     public async Task<TodoItem?> GetTodoItem(int id)
