@@ -1,0 +1,63 @@
+﻿@page
+@model Lace.Pages.AppModel
+@{
+}
+
+
+<form method="POST">
+    <label asp-for="TodoItem.Title"></label>
+    <input asp-for="TodoItem.Title" />
+    <span asp-validation-for="TodoItem.Title"></span>
+
+    <label asp-for="TodoItem.Description"></label>
+    <input asp-for="TodoItem.Description" />
+    <span asp-validation-for="TodoItem.Description"></span>
+
+    <label asp-for="TodoItem.DueDate"></label>
+    <input asp-for="TodoItem.DueDate" type="date" />
+    <span asp-validation-for="TodoItem.DueDate"></span>
+
+    <label asp-for="TodoItem.Status"></label>
+    <select asp-for="TodoItem.Status">
+        <option value="">-- Select Status --</option>
+        <option value="Pending">pending</option>
+        <option value="Completed">completed</option>
+    </select>
+    <span asp-validation-for="TodoItem.Status"></span>
+
+    <button type="submit">Submit</button>
+</form>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th scope="col">Title</th>
+            <th scope="col">Description</th>
+            <th scope="col">Due Date</th>
+            <th scope="col">Status</th>
+            <th scope="col">Created At</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (Domain.Todo.TodoItem todo in Model.TodoItems)
+        {
+            <tr>
+                <td>@todo.Title</td>
+                <td>@todo.Description</td>
+                <td>@todo.DueDate</td>
+                <td>@todo.Status</td>
+                <td>@todo.CreatedAt</td>
+                <td>
+                    <a asp-page="/Detail" asp-route-id="@todo.TodoTaskID" class="btn btn-warning">Edit</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

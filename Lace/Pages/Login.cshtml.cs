@@ -41,7 +41,7 @@ namespace Lace.Pages
             var claimsidentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
             await HttpContext.SignInAsync(new ClaimsPrincipal(claimsidentity));
 
-            return RedirectToPage("/Index");
+            return RedirectToPage("/App");
         }
     }
 }
