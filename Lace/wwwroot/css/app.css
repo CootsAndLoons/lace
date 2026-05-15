@@ -1,0 +1,9 @@
+.hidden {
+  display: none !important;
+}
+
+#overlay {
+  background-color: red;
+  position: fixed; /* ← take it out of normal page flow */
+  inset: 0; /* ← stretch it to cover the full screen */
+}
