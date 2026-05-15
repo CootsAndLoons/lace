@@ -1,3 +1,11 @@
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
 .hidden {
   display: none !important;
 }
@@ -6,4 +14,46 @@
   background-color: red;
   position: fixed; /* ← take it out of normal page flow */
   inset: 0; /* ← stretch it to cover the full screen */
+}
+
+.grid-container {
+  background-color: white;
+  gap: 1px;
+  height: 100vh;
+  display: grid;
+  grid-template-columns: 0.4fr 1fr;
+  grid-template-rows: 0.3fr 1.5fr 0.5fr;
+  grid-template-areas:
+    "box1 calendar"
+    "box2 calendar"
+    "box3 calendar";
+}
+
+.grid-item {
+  background-color: #161616;
+}
+
+@media (max-width: 56em) {
+  .grid-container {
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 0.5fr 0.5fr 1fr 1fr;
+    grid-template-areas:
+      "box1 box2 box2"
+      "box3 box2 box2"
+      "calendar calendar calendar"
+      "calendar calendar calendar";
+  }
+}
+
+@media (max-width: 42em) {
+  .grid-container {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 0.5fr 1.5fr;
+    grid-template-areas:
+      "box1 calendar"
+      "box2 calendar";
+  }
+  .box3 {
+    display: none;
+  }
 }
