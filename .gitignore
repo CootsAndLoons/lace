@@ -507,3 +507,6 @@ go.work.sum
 
 # env file
 .env
+
+# Language server cache
+*.lscache

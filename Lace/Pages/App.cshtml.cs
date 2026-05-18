@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace Lace.Pages
 {
-    [Authorize]
+    //[Authorize]
     public class AppModel : PageModel
     {
         private readonly TodoItemServices _todoItemServices;

@@ -22,10 +22,11 @@ body {
   height: 100vh;
   display: grid;
   grid-template-columns: 0.4fr 1fr;
-  grid-template-rows: 0.3fr 1.5fr 0.5fr;
+  grid-template-rows: 0.138fr 0.4fr 1fr 0.5fr;
   grid-template-areas:
     "box1 calendar"
     "box2 calendar"
+    "todolist calendar"
     "box3 calendar";
 }
 
@@ -36,12 +37,12 @@ body {
 @media (max-width: 56em) {
   .grid-container {
     grid-template-columns: 1fr 1fr 1fr;
-    grid-template-rows: 0.5fr 0.5fr 1fr 1fr;
+    grid-template-rows: 0.5fr 1fr 1fr 0.3fr;
     grid-template-areas:
       "box1 box2 box2"
-      "box3 box2 box2"
-      "calendar calendar calendar"
-      "calendar calendar calendar";
+      "todolist calendar calendar"
+      "todolist calendar calendar"
+      "box3 calendar calendar";
   }
 }
 
@@ -50,10 +51,14 @@ body {
     grid-template-columns: 1fr 1fr;
     grid-template-rows: 0.5fr 1.5fr;
     grid-template-areas:
-      "box1 calendar"
+      "box1 todolist"
       "box2 calendar";
   }
   .box3 {
     display: none;
   }
+}
+
+.fc-theme-standard .fc-scrollgrid {
+  border-left: none;
 }
