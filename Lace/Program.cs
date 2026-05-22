@@ -1,6 +1,10 @@
+using Dapper;
 using Lace.BLL;
 using Lace.DAL;
 using Microsoft.AspNetCore.Authentication.Cookies;
+
+SqlMapper.AddTypeHandler(new DateOnlyTypeHandler());
+SqlMapper.AddTypeHandler(new TimeOnlyTypeHandler());
 
 var builder = WebApplication.CreateBuilder(args);
 

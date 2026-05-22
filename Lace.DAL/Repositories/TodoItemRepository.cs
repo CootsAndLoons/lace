@@ -18,8 +18,8 @@ public class TodoItemRepository : ITodoItemRepository
     public async Task Insert(TodoItem todoItem)
     {
         using var connection = _databaseFactory.GetConnection();
-        string cmd = "INSERT INTO TodoTask (Title, Description, DueDate, Status, CreatedAt, UserId) VALUES (@Title, @Description, @DueDate, @Status, @CreatedAt, @UserID)";
-        await connection.ExecuteAsync(cmd, todoItem);
+        string cmd = "INSERT INTO TodoTask (Title, Description, DueDate, DueTime, IsAllDay, Status, CreatedAt, UserID, TodoListId) VALUES (@Title, @Description, @DueDate, @DueTime, @IsAllDay, @Status, @CreatedAt, @UserID, @TodoListId)";
+        await connection.ExecuteAsync(cmd, new { todoItem.Title, todoItem.Description, todoItem.DueDate, todoItem.DueTime, todoItem.IsAllDay, Status = todoItem.Status.ToString(), todoItem.CreatedAt, todoItem.UserID, todoItem.TodoListId });
     }
     public async Task<IEnumerable<TodoItem>> GetTasks(int id)
     {
@@ -42,8 +42,8 @@ public class TodoItemRepository : ITodoItemRepository
     public async Task UpdateItem(TodoItem todoItem)
     {
         using var connection = _databaseFactory.GetConnection();
-        string cmd = $"UPDATE TodoTask SET Title = @Title, Description = @Description, DueDate = @DueDate, Status = @Status WHERE TodoTaskID = @Id";
-        await connection.ExecuteAsync(cmd, new { Title = todoItem.Title, Description = todoItem.Description, DueDate = todoItem.DueDate, Status = todoItem.Status, Id = todoItem.TodoTaskID });
+        string cmd = "UPDATE TodoTask SET Title = @Title, Description = @Description, DueDate = @DueDate, DueTime = @DueTime, IsAllDay = @IsAllDay, Status = @Status, TodoListId = @TodoListId WHERE TodoTaskID = @Id";
+        await connection.ExecuteAsync(cmd, new { todoItem.Title, todoItem.Description, todoItem.DueDate, todoItem.DueTime, todoItem.IsAllDay, Status = todoItem.Status.ToString(), todoItem.TodoListId, Id = todoItem.TodoTaskID });
 
     }
 }

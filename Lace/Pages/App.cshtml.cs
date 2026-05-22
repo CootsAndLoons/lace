@@ -25,7 +25,7 @@ namespace Lace.Pages
             var items = await _todoItemServices.GetTasks(UserID);
             TodoItems = items.ToList();
         }
-        public async Task<IActionResult> OnPost()
+        public async Task<IActionResult> OnPostCreateTask()
         {
             if (!ModelState.IsValid)
                 return Page();

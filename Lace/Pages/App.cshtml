@@ -10,35 +10,14 @@
     <div class="grid-item" style="grid-area: box1">box1</div>
     <div class="grid-item" style="grid-area: box2">box2</div>
     <div class="grid-item box3" style="grid-area: box3">box3</div>
-    <div class="grid-item" style="grid-area: todolist">todo list</div>
+    <div class="grid-item" style="grid-area: todolist">
+        <button type="button" onclick="ShowOverlay('addItem')">Add Task</button>
+    </div>
     <div id="calendar" class="grid-item" style="grid-area: calendar">box4</div>
 </div>
 
 
 <!--
-<form method="POST">
-    <label asp-for="TodoItem.Title"></label>
-    <input asp-for="TodoItem.Title" />
-    <span asp-validation-for="TodoItem.Title"></span>
-
-    <label asp-for="TodoItem.Description"></label>
-    <input asp-for="TodoItem.Description" />
-    <span asp-validation-for="TodoItem.Description"></span>
-
-    <label asp-for="TodoItem.DueDate"></label>
-    <input asp-for="TodoItem.DueDate" type="date" />
-    <span asp-validation-for="TodoItem.DueDate"></span>
-
-    <label asp-for="TodoItem.Status"></label>
-    <select asp-for="TodoItem.Status">
-        <option value="">-- Select Status --</option>
-        <option value="Pending">pending</option>
-        <option value="Completed">completed</option>
-    </select>
-    <span asp-validation-for="TodoItem.Status"></span>
-
-    <button type="submit">Submit</button>
-</form>
 
 <table class="table">
     <thead>
@@ -71,7 +50,46 @@
 <section id="overlay" class="hidden">
 
     <div id="overlay-box">
-        <h1>hahahahhahahha</h1>
+        <div class="overlay-content hidden" id="content-addItem">
+            <form method="POST" asp-page-handler="CreateTask">
+                <label asp-for="TodoItem.Title"></label>
+                <input asp-for="TodoItem.Title" />
+                <span asp-validation-for="TodoItem.Title"></span>
+
+                <label asp-for="TodoItem.Description"></label>
+                <input asp-for="TodoItem.Description" />
+                <span asp-validation-for="TodoItem.Description"></span>
+
+                <label asp-for="TodoItem.DueDate"></label>
+                <input asp-for="TodoItem.DueDate" type="date" />
+                <span asp-validation-for="TodoItem.DueDate"></span>
+
+                <label asp-for="TodoItem.DueTime"></label>
+                <input asp-for="TodoItem.DueTime" type="time" />
+                <span asp-validation-for="TodoItem.DueTime"></span>
+
+                <label asp-for="TodoItem.IsAllDay"></label>
+                <input asp-for="TodoItem.IsAllDay" type="checkbox" />
+                <span asp-validation-for="TodoItem.IsAllDay"></span>
+                <!-- 
+                <label asp-for="TodoItem.TodoListId"></label>
+                <input asp-for="TodoItem.TodoListId" type="number" />
+                <span asp-validation-for="TodoItem.TodoListId"></span>
+                k-->
+                <label asp-for="TodoItem.Status"></label>
+                <select asp-for="TodoItem.Status">
+                    <option value="">-- Select Status --</option>
+                    <option value="Pending">pending</option>
+                    <option value="Completed">completed</option>
+                </select>
+                <span asp-validation-for="TodoItem.Status"></span>
+
+                <button type="submit">Submit</button>
+            </form>
+        </div>
+        <div class="overlay-content hidden" id="content-options">
+            <h1>HAHHAHHAHAHA</h1>
+        </div>
     </div>
 </section>
 

@@ -11,9 +11,19 @@ body {
 }
 
 #overlay {
-  background-color: red;
-  position: fixed; /* ← take it out of normal page flow */
-  inset: 0; /* ← stretch it to cover the full screen */
+  background-color: rgba(0, 0, 0, 0.6);
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#overlay-box {
+  background-color: #161616;
+  width: 60%;
+  height: 60%;
 }
 
 .grid-container {
