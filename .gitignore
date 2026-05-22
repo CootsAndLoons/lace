@@ -490,7 +490,7 @@ $RECYCLE.BIN/
 *.dylib
 
 # Test binary, built with `go test -c`
-*.test
+Lace.API/*.test
 
 # Code coverage profiles and other test artifacts
 *.out

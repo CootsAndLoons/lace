@@ -1,6 +1,8 @@
 <Solution>
+  <Folder Name="/Lace.TEST/" />
   <Project Path="Lace.BLL/Lace.BLL.csproj" />
   <Project Path="Lace.DAL/Lace.DAL.csproj" />
   <Project Path="Lace.Domain/Lace.Domain.csproj" />
+  <Project Path="Lace.TEST/Lace.TEST.csproj" />
   <Project Path="Lace/Lace.csproj" />
 </Solution>

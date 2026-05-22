@@ -5,7 +5,7 @@ namespace Lace.DAL;
 
 public class MSSQLProduct : IDatabaseFactory
 {
-    public readonly string _connectionString;
+    private readonly string _connectionString;
     public MSSQLProduct(IConfiguration configuration)
     {
         _connectionString = configuration.GetConnectionString("DefaultConnection");
