@@ -1,0 +1,9 @@
+using Lace.Domain.Todo;
+
+public interface ITodoListRepository
+{
+    public Task Insert(TodoList todoList);
+    public Task<IEnumerable<TodoList>> GetAllLists(int UserId);
+    public Task Rename(int ListId, string newName);
+    public Task<int> CheckName(string name);
+}

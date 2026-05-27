@@ -1,0 +1,20 @@
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+.grid-container-collecitons {
+  background-color: white;
+  gap: 1px;
+  height: 100vh;
+  display: grid;
+  grid-template-columns: 0.3fr 1fr;
+  grid-template-rows: 1fr 0.2fr;
+  grid-template-areas: "box1 box2" "box1 box3";
+}
+.grid-collection {
+  background-color: #161616;
+}
