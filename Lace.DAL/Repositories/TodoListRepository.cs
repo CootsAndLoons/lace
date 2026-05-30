@@ -39,4 +39,11 @@ public class TodoListRepository : ITodoListRepository
         string cmd = "SELECT COUNT(Name) FROM TodoList WHERE Name=@Name";
         return await connection.QueryFirstAsync<int>(cmd, new { Name = name });
     }
+
+    public async Task<IEnumerable<TodoItem>> GetItemsFromList(int ListId)
+    {
+        using var connection = _databaseFactory.GetConnection();
+        string cmd = "SELECT * FROM TodoTask WHERE TodoListId = @ListId";
+        return await connection.QueryAsync<TodoItem>(cmd, new { ListId = ListId });
+    }
 }

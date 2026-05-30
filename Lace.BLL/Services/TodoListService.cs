@@ -29,4 +29,9 @@ public class TodoListService
         return true;
     }
 
+    public async Task<IEnumerable<TodoItem>> GetItemsFromList(int ListId)
+    {
+        return await _todoListRepository.GetItemsFromList(ListId);
+    }
+
 }

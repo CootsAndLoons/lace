@@ -11,24 +11,31 @@ namespace Lace.Pages
     public class AppModel : PageModel
     {
         private readonly TodoItemServices _todoItemServices;
-        public AppModel(TodoItemServices todoItemServices)
+        private readonly TodoListService _todoListService;
+        public AppModel(TodoItemServices todoItemServices, TodoListService todoListService)
         {
             _todoItemServices = todoItemServices;
+            _todoListService = todoListService;
         }
 
         [BindProperty]
         public TodoItem TodoItem { get; set; }
         public int UserID => int.Parse(HttpContext.User.FindFirst("id")!.Value);
         public List<TodoItem> TodoItems { get; set; }
+        public List<TodoList> TodoLists { get; set; }
         public async Task OnGet()
         {
-            var items = await _todoItemServices.GetTasks(UserID);
-            TodoItems = items.ToList();
+            TodoItems = (await _todoItemServices.GetTasks(UserID)).ToList();
+            TodoLists = (await _todoListService.GetLists(UserID)).ToList();
         }
         public async Task<IActionResult> OnPostCreateTask()
         {
             if (!ModelState.IsValid)
+            {
+                TodoLists = (await _todoListService.GetLists(UserID)).ToList();
+                TodoItems = (await _todoItemServices.GetTasks(UserID)).ToList();
                 return Page();
+            }
 
             TodoItem.CreatedAt = DateTime.Now;
             TodoItem.UserID = UserID;

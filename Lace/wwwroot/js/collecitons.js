@@ -26,4 +26,13 @@ inputs.forEach((input) => {
       input.setAttribute("readonly", "");
     }
   });
+  input.addEventListener("click", () => {
+    fetch(`/Collections?handler=ItemsFromList&listId=${input.dataset.listId}`)
+      .then((response) => response.json)
+      .then((items) => {
+        var container = document.getElementById("list-items");
+        container.innerHTML = "";
+        console.log("implement populate the box :)))");
+      });
+  });
 });

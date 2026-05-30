@@ -71,11 +71,23 @@
                 <label asp-for="TodoItem.IsAllDay"></label>
                 <input asp-for="TodoItem.IsAllDay" type="checkbox" />
                 <span asp-validation-for="TodoItem.IsAllDay"></span>
-                <!-- 
-                <label asp-for="TodoItem.TodoListId"></label>
-                <input asp-for="TodoItem.TodoListId" type="number" />
-                <span asp-validation-for="TodoItem.TodoListId"></span>
-                k-->
+
+                <select asp-for="TodoItem.TodoListId">
+                    @if (Model.TodoLists.Count < 1)
+                    {
+                        <option value="">No lists are created</option>
+                    }
+                    else
+                    {
+                        <option value="">-- No list --</option>
+                        @foreach (var list in Model.TodoLists)
+                        {
+                            <option value="@list.TodoListId">@list.Name</option>
+                        }
+                    }
+
+                </select>
+
                 <label asp-for="TodoItem.Status"></label>
                 <select asp-for="TodoItem.Status">
                     <option value="">-- Select Status --</option>
