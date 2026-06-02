@@ -11,41 +11,24 @@
     <div class="grid-item" style="grid-area: box2">box2</div>
     <div class="grid-item box3" style="grid-area: box3">box3</div>
     <div class="grid-item" style="grid-area: todolist">
+        <hr />
+        <div class="todolist-header">
+            <p id="arrow-prev" style="cursor:pointer;">&#8592;</p>
+            <p id="current-date">date</p>
+            <p id="arrow-next" style="cursor:pointer;">&#8594;</p>
+            <button type="button" id="btn-today">Today</button>
+        </div>
+        <hr />
+        @foreach (var item in Model.TodoItems)
+        {
+            <p class="todolist-item">@item.Title</p>
+        }
         <button type="button" onclick="ShowOverlay('addItem')">Add Task</button>
     </div>
     <div id="calendar" class="grid-item" style="grid-area: calendar">box4</div>
 </div>
 
 
-<!--
-
-<table class="table">
-    <thead>
-        <tr>
-            <th scope="col">Title</th>
-            <th scope="col">Description</th>
-            <th scope="col">Due Date</th>
-            <th scope="col">Status</th>
-            <th scope="col">Created At</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (Domain.Todo.TodoItem todo in Model.TodoItems)
-        {
-            <tr>
-                <td>@todo.Title</td>
-                <td>@todo.Description</td>
-                <td>@todo.DueDate</td>
-                <td>@todo.Status</td>
-                <td>@todo.CreatedAt</td>
-                <td>
-                    <a asp-page="/Detail" asp-route-id="@todo.TodoTaskID" class="btn btn-warning">Edit</a>
-                </td>
-            </tr>
-        }
-    </tbody>
-</table>
--->
 
 <section id="overlay" class="hidden">
 

@@ -36,12 +36,36 @@ document
 
 document.addEventListener("DOMContentLoaded", function () {
   var calendarEl = document.getElementById("calendar");
+  var currentDateEl = document.getElementById("current-date");
   var calendar = new FullCalendar.Calendar(calendarEl, {
     initialView: "timeGridDay",
-    headerToolbar: { center: "timeGridDay,dayGridWeek,dayGridMonth" },
+    headerToolbar: false,
     dateClick: function (info) {
       alert(info.date);
     },
   });
   calendar.render();
+
+  function updateDateLabel() {
+    if (currentDateEl) {
+      currentDateEl.textContent = calendar.getDate().toLocaleDateString();
+    }
+  }
+
+  updateDateLabel();
+
+  document.getElementById("arrow-prev").addEventListener("click", function () {
+    calendar.prev();
+    updateDateLabel();
+  });
+
+  document.getElementById("arrow-next").addEventListener("click", function () {
+    calendar.next();
+    updateDateLabel();
+  });
+
+  document.getElementById("btn-today").addEventListener("click", function () {
+    calendar.today();
+    updateDateLabel();
+  });
 });
