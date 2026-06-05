@@ -30,6 +30,7 @@ document
     }).then(function (response) {
       if (response.ok) {
         CloseOverlay();
+        fetchTasks();
       }
     });
   });
@@ -46,6 +47,17 @@ document.addEventListener("DOMContentLoaded", function () {
   });
   calendar.render();
 
+  async function fetchTasks() {
+    var date = calendar.getDate().toISOString().split("T")[0];
+    var response = await fetch("/App?handler=TasksForList&date=" + date);
+    var items = await response.json();
+    console.log(items);
+    document.getElementById("todolist-items").innerHTML = items
+      .map(function (item) {
+        return '<p class="todolist-item">' + item.title + "</p>";
+      })
+      .join("");
+  }
   function updateDateLabel() {
     if (currentDateEl) {
       currentDateEl.textContent = calendar.getDate().toLocaleDateString();
@@ -57,15 +69,18 @@ document.addEventListener("DOMContentLoaded", function () {
   document.getElementById("arrow-prev").addEventListener("click", function () {
     calendar.prev();
     updateDateLabel();
+    fetchTasks();
   });
 
   document.getElementById("arrow-next").addEventListener("click", function () {
     calendar.next();
     updateDateLabel();
+    fetchTasks();
   });
 
   document.getElementById("btn-today").addEventListener("click", function () {
     calendar.today();
     updateDateLabel();
+    fetchTasks();
   });
 });

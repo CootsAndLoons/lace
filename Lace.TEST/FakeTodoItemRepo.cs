@@ -9,6 +9,11 @@ public class FakeTodoItemRepo : ITodoItemRepository
         throw new NotImplementedException();
     }
 
+    public Task<IEnumerable<TodoItem>> GetTaskByDate(int userId, DateOnly date)
+    {
+        throw new NotImplementedException();
+    }
+
     public Task<IEnumerable<TodoItem>> GetTasks(int id)
     {
         List<TodoItem> returnItems = new();
@@ -20,6 +25,11 @@ public class FakeTodoItemRepo : ITodoItemRepository
             }
         }
         return Task.FromResult(returnItems.AsEnumerable());
+    }
+
+    public Task<IEnumerable<TodoItem>> GetTaskWithoutDate(int userId)
+    {
+        throw new NotImplementedException();
     }
 
     public Task<TodoItem?> GetTodoItem(int id)

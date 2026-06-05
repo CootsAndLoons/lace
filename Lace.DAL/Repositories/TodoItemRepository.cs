@@ -46,4 +46,19 @@ public class TodoItemRepository : ITodoItemRepository
         await connection.ExecuteAsync(cmd, new { todoItem.Title, todoItem.Description, todoItem.DueDate, todoItem.DueTime, todoItem.IsAllDay, Status = todoItem.Status.ToString(), todoItem.TodoListId, Id = todoItem.TodoTaskID });
 
     }
+
+    public async Task<IEnumerable<TodoItem>> GetTaskWithoutDate(int userId)
+    {
+        using var connection = _databaseFactory.GetConnection();
+        string cmd = "SELECT * FROM TodoTask WHERE DueDate IS NULL AND UserID = @Id";
+        return await connection.QueryAsync<TodoItem>(cmd, new { Id = userId });
+
+    }
+
+    public async Task<IEnumerable<TodoItem>> GetTaskByDate(int userId, DateOnly date)
+    {
+        using var connection = _databaseFactory.GetConnection();
+        string cmd = "SELECT * FROM TodoTask WHERE UserID = @Id AND DueDate = @Date";
+        return await connection.QueryAsync<TodoItem>(cmd, new { Id = userId, Date = date });
+    }
 }

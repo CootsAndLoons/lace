@@ -41,7 +41,7 @@ namespace MyApp.Namespace
             }
             return new BadRequestResult();
         }
-        public async Task<JsonResult> OnGetItemsFromList(int listId)
+        public async Task<IActionResult> OnGetItemsFromList(int listId)
         {
             var items = await _todoListService.GetItemsFromList(listId);
             return new JsonResult(items);

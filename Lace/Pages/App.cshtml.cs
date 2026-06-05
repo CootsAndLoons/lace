@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace Lace.Pages
 {
-    //[Authorize]
+    [Authorize]
     public class AppModel : PageModel
     {
         private readonly TodoItemServices _todoItemServices;
@@ -25,7 +25,8 @@ namespace Lace.Pages
         public List<TodoList> TodoLists { get; set; }
         public async Task OnGet()
         {
-            TodoItems = (await _todoItemServices.GetTasks(UserID)).ToList();
+            var today = DateOnly.FromDateTime(DateTime.Now);
+            TodoItems = (await _todoItemServices.GetTasksForTaskList(UserID, today)).ToList();
             TodoLists = (await _todoListService.GetLists(UserID)).ToList();
         }
         public async Task<IActionResult> OnPostCreateTask()
@@ -42,6 +43,11 @@ namespace Lace.Pages
             await _todoItemServices.Insert(TodoItem);
 
             return RedirectToPage();
+        }
+        public async Task<IActionResult> OnGetTasksForList(DateOnly date)
+        {
+            var items = await _todoItemServices.GetTasksForTaskList(UserID, date);
+            return new JsonResult(items);
         }
     }
 }

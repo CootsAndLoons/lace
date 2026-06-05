@@ -37,5 +37,11 @@ public class TodoItemServices
         await _todoRepo.UpdateItem(todoItem);
     }
 
+    public async Task<IEnumerable<TodoItem>> GetTasksForTaskList(int userId, DateOnly date)
+    {
+        var itemsNoDate = await _todoRepo.GetTaskWithoutDate(userId);
+        var itemsWithDate = await _todoRepo.GetTaskByDate(userId, date);
 
+        return itemsWithDate.Concat(itemsNoDate);
+    }
 }
