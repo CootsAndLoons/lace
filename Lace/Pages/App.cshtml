@@ -2,6 +2,7 @@
 @model Lace.Pages.AppModel
 @section Styles {
     <link rel="stylesheet" href="~/css/app.css" />
+    <link rel="stylesheet" href="~/css/todolist.css" />
 }
 @{
 }
@@ -11,12 +12,16 @@
     <div class="grid-item" style="grid-area: box2">box2</div>
     <div class="grid-item box3" style="grid-area: box3">box3</div>
     <div id="todolist" class="grid-item" style="grid-area: todolist">
-        <hr />
         <div class="todolist-header">
-            <p id="arrow-prev" style="cursor:pointer;">&#8592;</p>
-            <p id="current-date">date</p>
-            <p id="arrow-next" style="cursor:pointer;">&#8594;</p>
-            <button type="button" id="btn-today">Today</button>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-circle-fill"
+                 viewBox="0 0 16 16" id="toggle-today" style="visibility: hidden;">
+                <circle cx="7" cy="7" r="7" />
+            </svg>
+            <div class="todolist-header-datepart">
+                <p id="arrow-prev" style="cursor:pointer;">&#8592;</p>
+                <p id="current-date">date</p>
+                <p id="arrow-next" style="cursor:pointer;">&#8594;</p>
+            </div>
         </div>
         <hr />
         <div id="todolist-items">
@@ -97,5 +102,6 @@
     }
     <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.20/index.global.min.js"></script>
     <script src="~/js/app.js"></script>
+    <script src="~/js/todolist.js"></script>
 
 }

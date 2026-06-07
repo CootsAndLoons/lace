@@ -1,0 +1,26 @@
+.todolist-header {
+  display: flex;
+  flex-direction: column;
+}
+
+.todolist-header-datepart {
+  display: flex;
+  justify-content: space-around;
+}
+
+.todolist-header-datepart p {
+  margin: 0;
+}
+
+#todolist {
+  color: antiquewhite;
+}
+
+#toggle-today {
+  align-self: center;
+  margin-top: 6px;
+}
+
+#todolist hr {
+  margin: 4px 0;
+}
