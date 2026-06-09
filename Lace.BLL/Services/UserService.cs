@@ -44,11 +44,14 @@ public class UserService
     {
         await _userRepo.Update(user);
     }
-    public async Task<string> CheckLoginCredentials(string email, string password)
+    public async Task<string?> CheckLoginCredentials(LoginDTO loginDTO)
     {
-        LoginResultDTO loginResult = await _userRepo.GetUserIDAndPasswordHash(email);
-        if (loginResult is null || !await User.VerifyPassword(password, loginResult.PasswordHash))
-            return "0";
+        if (string.IsNullOrWhiteSpace(loginDTO.Email) || string.IsNullOrWhiteSpace(loginDTO.Password))
+            return null;
+
+        LoginResultDTO? loginResult = await _userRepo.GetUserIDAndPasswordHash(loginDTO.Email);
+        if (loginResult is null || !await User.VerifyPassword(loginDTO.Password, loginResult.PasswordHash))
+            return null;
         return Convert.ToString(loginResult.UserID);
     }
 }

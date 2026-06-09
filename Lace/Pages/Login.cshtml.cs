@@ -26,11 +26,10 @@ namespace Lace.Pages
             if (!ModelState.IsValid)
                 return Page();
 
-            string userID = await _userService.CheckLoginCredentials(UserLogin.Email, UserLogin.Password);
-            if (userID == "0")
+            string? userID = await _userService.CheckLoginCredentials(UserLogin);
+            if (userID is null)
             {
-                Console.WriteLine("wrong credentials");
-                //handle with alerts
+                TempData["ToastMessage"] = "Wrong credentials";
                 return Page();
             }
 
@@ -41,6 +40,7 @@ namespace Lace.Pages
             var claimsidentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
             await HttpContext.SignInAsync(new ClaimsPrincipal(claimsidentity));
 
+            TempData["ToastMessage"] = "Logged in";
             return RedirectToPage("/App");
         }
     }

@@ -4,6 +4,11 @@
 @{
 }
 
+@if (TempData["ToastMessage"] != null)
+{
+    <partial name="Shared/_Toast" />
+}
+
 <form method="POST">
     <div class="mb-3">
         <label asp-for="UserRegister.Email">Email address</label>

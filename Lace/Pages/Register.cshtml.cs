@@ -21,12 +21,12 @@ namespace Lace.Pages
         }
         public async Task<IActionResult> OnPost()
         {
+            if (!ModelState.IsValid)
+                return Page();
+
             if (!await _userService.CheckEmail(UserRegister.Email))
             {
-                //add notifications, errors
-                Console.WriteLine("----------------------");
-                Console.WriteLine("This email is taken!");
-                Console.WriteLine("----------------------");
+                TempData["ToastMessage"] = "Email is already taken";
                 return Page();
             }
             await _userService.Insert(UserRegister);

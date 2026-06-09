@@ -10,6 +10,38 @@ body {
   display: none !important;
 }
 
+.toast-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background-color: #2d2d2d;
+  color: #f0f0f0;
+
+  position: fixed;
+  inset: auto 20px 20px auto;
+  visibility: hidden;
+  opacity: 1;
+  transform: translateX(20px);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease,
+    visibility 0.3s;
+}
+
+.toast-message {
+  font-size: 0.9rem;
+}
+
+.toast-close {
+  background: none;
+  border: none;
+  color: #f0f0f0;
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 0 2px;
+}
+
 #overlay {
   background-color: rgba(0, 0, 0, 0.6);
   position: fixed;
