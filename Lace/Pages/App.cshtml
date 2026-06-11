@@ -3,6 +3,8 @@
 @section Styles {
     <link rel="stylesheet" href="~/css/app.css" />
     <link rel="stylesheet" href="~/css/todolist.css" />
+    <link rel="stylesheet" href="~/css/overlay.css">
+    <link rel="stylesheet" href="~/css/collections.css">
 }
 @{
 }
@@ -35,65 +37,7 @@
     <div id="calendar" class="grid-item" style="grid-area: calendar">box4</div>
 </div>
 
-
-
-<section id="overlay" class="hidden">
-
-    <div id="overlay-box">
-        <div class="overlay-content hidden" id="content-addItem">
-            <form method="POST" asp-page-handler="CreateTask">
-                <label asp-for="TodoItem.Title"></label>
-                <input asp-for="TodoItem.Title" />
-                <span asp-validation-for="TodoItem.Title"></span>
-
-                <label asp-for="TodoItem.Description"></label>
-                <input asp-for="TodoItem.Description" />
-                <span asp-validation-for="TodoItem.Description"></span>
-
-                <label asp-for="TodoItem.DueDate"></label>
-                <input asp-for="TodoItem.DueDate" type="date" />
-                <span asp-validation-for="TodoItem.DueDate"></span>
-
-                <label asp-for="TodoItem.DueTime"></label>
-                <input asp-for="TodoItem.DueTime" type="time" />
-                <span asp-validation-for="TodoItem.DueTime"></span>
-
-                <label asp-for="TodoItem.IsAllDay"></label>
-                <input asp-for="TodoItem.IsAllDay" type="checkbox" />
-                <span asp-validation-for="TodoItem.IsAllDay"></span>
-
-                <select asp-for="TodoItem.TodoListId">
-                    @if (Model.TodoLists.Count < 1)
-                    {
-                        <option value="">No lists are created</option>
-                    }
-                    else
-                    {
-                        <option value="">-- No list --</option>
-                        @foreach (var list in Model.TodoLists)
-                        {
-                            <option value="@list.TodoListId">@list.Name</option>
-                        }
-                    }
-
-                </select>
-
-                <label asp-for="TodoItem.Status"></label>
-                <select asp-for="TodoItem.Status">
-                    <option value="">-- Select Status --</option>
-                    <option value="Pending">pending</option>
-                    <option value="Completed">completed</option>
-                </select>
-                <span asp-validation-for="TodoItem.Status"></span>
-
-                <button type="submit">Submit</button>
-            </form>
-        </div>
-        <div class="overlay-content hidden" id="content-options">
-            <h1>HAHHAHHAHAHA</h1>
-        </div>
-    </div>
-</section>
+<partial name="Shared/_Overlay" model="Model" />
 
 
 @section Scripts {
@@ -103,5 +47,7 @@
     <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.20/index.global.min.js"></script>
     <script src="~/js/app.js"></script>
     <script src="~/js/todolist.js"></script>
+    <script src="~/js/overlay.js"></script>
+    <script src="~/js/collections.js"></script>
 
 }

@@ -1,0 +1,32 @@
+@model Lace.Pages.AppModel
+
+<div class="grid-container-collecitons">
+    <div class="grid-collection" style="grid-area: box1">
+        <button type="button" onclick="ShowOverlay('addList')">Add list</button>
+        @foreach (var item in Model.TodoLists)
+        {
+            <input type="text" value=@item.Name readonly class="editableUponDoubleClickInput"
+                   data-list-id="@item.TodoListId" />
+        }
+
+    </div>
+    <div id="list-items" class="grid-collection" style="grid-area: box2">box2</div>
+    <div class="grid-collection" style="grid-area: box3">box3</div>
+</div>
+
+@* <section id="overlay" class="hidden">
+    <div id="overlay-box">
+        <div class="overlay-content hidden" id="content-addList">
+            <form method="POST" asp-page-handler="CreateCollectionList">
+                <label asp-for="TodoList.Name"></label>
+                <input asp-for="TodoList.Name" />
+                <span asp-validation-for="TodoList.Name"></span>
+                <button type="submit">Submit</button>
+            </form>
+        </div>
+    </div>
+</section> *@
+
+
+
+@Html.AntiForgeryToken()

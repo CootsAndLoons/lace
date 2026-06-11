@@ -1,0 +1,37 @@
+@model Lace.Pages.AppModel
+
+<form method="post">
+    <button type="submit" asp-page-handler="SettingsLogout">Log Out</button>
+</form>
+
+<form method="post">
+    <button type="submit" asp-page-handler="SettingsDelete">Delete Account</button>
+</form>
+
+<form method="post">
+    <input asp-for="AppUser.Email" readonly />
+    <span asp-validation-for="AppUser.Email"></span>
+
+    <input asp-for="AppUser.PasswordHash" type="password" />
+    <span asp-validation-for="AppUser.PasswordHash"></span>
+
+    <input asp-for="AppUser.DateOfBirth" type="date" />
+    <span asp-validation-for="AppUser.DateOfBirth"></span>
+
+    <input asp-for="AppUser.Location" />
+    <span asp-validation-for="AppUser.Location"></span>
+
+    <input asp-for="AppUser.Occupation" />
+    <span asp-validation-for="AppUser.Occupation"></span>
+
+    <select asp-for="AppUser.ComPreference">
+        <option value="">-- Select preference --</option>
+        <option value="0">Default</option>
+        <option value="1">Formal</option>
+        <option value="2">Concise</option>
+        <option value="3">Caveman</option>
+    </select>
+    <span asp-validation-for="AppUser.ComPreference"></span>
+
+    <button type="submit" asp-page-handler="SettingsUpdate">Edit</button>
+</form>

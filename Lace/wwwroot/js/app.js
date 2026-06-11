@@ -1,7 +1,7 @@
 var calendar;
 
-function ShowOverlay(itemType) {
-  document.getElementById("content-" + itemType).classList.remove("hidden");
+function ShowOverlay() {
+  //document.getElementById("content-" + itemType).classList.remove("hidden");
   document.getElementById("overlay").classList.remove("hidden");
 }
 
@@ -14,7 +14,7 @@ function CloseOverlay() {
 
 document.addEventListener("contextmenu", function (e) {
   e.preventDefault();
-  ShowOverlay("options");
+  ShowOverlay();
 });
 
 document.getElementById("overlay").addEventListener("click", function (e) {

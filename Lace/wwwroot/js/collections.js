@@ -15,7 +15,7 @@ inputs.forEach((input) => {
       formData.append("TodoList.TodoListId", input.dataset.listId);
       formData.append("TodoList.Name", input.value);
       console.log(formData.get("TodoList.TodoListId"));
-      fetch("/Collections?handler=Rename", {
+      fetch("/App?handler=RenameCollectionList", {
         method: "POST",
         body: formData,
       }).then(function (response) {
@@ -27,7 +27,9 @@ inputs.forEach((input) => {
     }
   });
   input.addEventListener("click", () => {
-    fetch(`/Collections?handler=ItemsFromList&listId=${input.dataset.listId}`)
+    fetch(
+      `/App?handler=CollectionListItems&listId=${input.dataset.listId}`,
+    )
       .then((response) => response.json())
       .then((items) => {
         var container = document.getElementById("list-items");
