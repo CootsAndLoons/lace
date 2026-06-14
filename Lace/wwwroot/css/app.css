@@ -39,8 +39,8 @@ body {
 }
 
 .grid-container {
-  background-color: white;
-  gap: 1px;
+  background-color: #fff;
+  gap: 3px;
   height: 100vh;
   display: grid;
   grid-template-columns: 0.4fr 1fr;
@@ -54,6 +54,7 @@ body {
 
 .grid-item {
   background-color: #161616;
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 @media (max-width: 56em) {
@@ -81,6 +82,56 @@ body {
   }
 }
 
-.fc-theme-standard .fc-scrollgrid {
-  border-left: none;
+:root {
+  --fc-border-color: rgba(255, 255, 255, 0.06);
+  --fc-page-bg-color: #161616;
+  --fc-neutral-bg-color: #161616;
+  --fc-today-bg-color: transparent;
+  --fc-now-indicator-color: #f0f0f0;
+}
+
+.fc .fc-scrollgrid {
+  border: none;
+}
+
+.fc .fc-timegrid-slot-minor {
+  border-top-style: none;
+}
+
+.fc .fc-col-header-cell-cushion {
+  color: #f0f0f0;
+  text-decoration: none;
+}
+
+.fc .fc-timegrid-axis-cushion,
+.fc .fc-timegrid-slot-label-cushion {
+  color: rgba(240, 240, 240, 0.5);
+}
+
+.fc .fc-toolbar-title {
+  color: #f0f0f0;
+  font-size: 1em;
+}
+
+.fc .fc-button {
+  background: none;
+  border: none;
+  color: #f0f0f0;
+}
+
+.fc .fc-button:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.fc .fc-daygrid-day-number {
+  color: #f0f0f0;
+  text-decoration: none;
+}
+
+.fc .fc-daygrid-day.fc-day-today {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.fc .fc-daygrid-day.fc-day-selected {
+  background: rgba(255, 255, 255, 0.12);
 }
