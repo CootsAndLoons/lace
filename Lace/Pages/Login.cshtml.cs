@@ -26,8 +26,8 @@ namespace Lace.Pages
             if (!ModelState.IsValid)
                 return Page();
 
-            string? userID = await _userService.CheckLoginCredentials(UserLogin);
-            if (userID is null)
+            string? userId = await _userService.CheckLoginCredentials(UserLogin);
+            if (userId is null)
             {
                 TempData["ToastMessage"] = "Wrong credentials";
                 return Page();
@@ -35,7 +35,7 @@ namespace Lace.Pages
 
             List<Claim> claims = new();
             claims.Add(new Claim(ClaimTypes.Email, UserLogin.Email));
-            claims.Add(new Claim("id", userID));
+            claims.Add(new Claim("id", userId));
 
             var claimsidentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
             await HttpContext.SignInAsync(new ClaimsPrincipal(claimsidentity));

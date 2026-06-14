@@ -52,6 +52,6 @@ public class UserService
         LoginResultDTO? loginResult = await _userRepo.GetUserIDAndPasswordHash(loginDTO.Email);
         if (loginResult is null || !await User.VerifyPassword(loginDTO.Password, loginResult.PasswordHash))
             return null;
-        return Convert.ToString(loginResult.UserID);
+        return Convert.ToString(loginResult.UserId);
     }
 }

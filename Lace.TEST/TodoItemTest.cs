@@ -20,10 +20,10 @@ public sealed class TodoItemTest
     public async Task InsertTodoTask()
     {
         // Arrange
-        var newItem = new TodoItem { TodoTaskID = 1, Title = "Buy groceries", UserID = 1 };
+        var newItem = new TodoItem { TodoTaskId = 1, Title = "Buy groceries", UserId = 1 };
 
         // Act
-        await _service.Insert(newItem);
+        await _service.Insert(newItem, 1);
 
         // Assert
         var results = await _service.GetTasks(1);
@@ -35,9 +35,9 @@ public sealed class TodoItemTest
     {
         //Arrange
 
-        await _service.Insert(new TodoItem { TodoTaskID = 1, Title = "User 1 Task", UserID = 1 });
-        await _service.Insert(new TodoItem { TodoTaskID = 2, Title = "User 2 Task", UserID = 2 });
-        await _service.Insert(new TodoItem { TodoTaskID = 3, Title = "User 1 Second Task", UserID = 1 });
+        await _service.Insert(new TodoItem { TodoTaskId = 1, Title = "User 1 Task" }, 1);
+        await _service.Insert(new TodoItem { TodoTaskId = 2, Title = "User 2 Task" }, 2);
+        await _service.Insert(new TodoItem { TodoTaskId = 3, Title = "User 1 Second Task" }, 1);
         //Act
         var results = await _service.GetTasks(1);
         //Assert
@@ -49,8 +49,8 @@ public sealed class TodoItemTest
     public async Task GetTodoItem_ReturnsCorrectItem()
     {
         // Arrange
-        await _service.Insert(new TodoItem { TodoTaskID = 1, Title = "First Task", UserID = 1 });
-        await _service.Insert(new TodoItem { TodoTaskID = 2, Title = "Second Task", UserID = 1 });
+        await _service.Insert(new TodoItem { TodoTaskId = 1, Title = "First Task" }, 1);
+        await _service.Insert(new TodoItem { TodoTaskId = 2, Title = "Second Task" }, 1);
 
         // Act
         var result = await _service.GetTodoItem(2);
@@ -58,14 +58,14 @@ public sealed class TodoItemTest
         // Assert
         Assert.IsNotNull(result);
         Assert.AreEqual("Second Task", result.Title);
-        Assert.AreEqual(2, result.TodoTaskID);
+        Assert.AreEqual(2, result.TodoTaskId);
     }
 
     [TestMethod]
     public async Task GetTodoItem_ReturnsNullWhenNotFound()
     {
         // Arrange
-        await _service.Insert(new TodoItem { TodoTaskID = 1, Title = "First Task", UserID = 1 });
+        await _service.Insert(new TodoItem { TodoTaskId = 1, Title = "First Task" }, 1);
 
         // Act
         var result = await _service.GetTodoItem(99);
@@ -78,10 +78,10 @@ public sealed class TodoItemTest
     public async Task UpdateTodoItem_ChangesTitle()
     {
         // Arrange
-        await _service.Insert(new TodoItem { TodoTaskID = 1, Title = "Old Title", UserID = 1 });
+        await _service.Insert(new TodoItem { TodoTaskId = 1, Title = "Old Title" }, 1);
 
         // Act
-        await _service.Update(new TodoItem { TodoTaskID = 1, Title = "New Title", UserID = 1 });
+        await _service.Update(new TodoItem { TodoTaskId = 1, Title = "New Title", UserId = 1 });
         var result = await _service.GetTodoItem(1);
 
         // Assert

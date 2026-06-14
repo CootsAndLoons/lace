@@ -24,49 +24,54 @@ namespace Lace.Pages
 
         [BindProperty]
         public TodoItem TodoItem { get; set; }
-        public int UserID => int.Parse(HttpContext.User.FindFirst("id")!.Value);
-        public List<TodoItem> TodoItems { get; set; }
-        public List<TodoList> TodoLists { get; set; }
         [BindProperty]
         public TodoList TodoList { get; set; }
         [BindProperty]
         public ExtendedUser AppUser { get; set; }
+
+        public int UserId => int.Parse(HttpContext.User.FindFirst("id")!.Value);
+        public List<TodoItem> TodoItems { get; set; }
+        public List<TodoList> TodoLists { get; set; }
         public async Task OnGet()
         {
             var today = DateOnly.FromDateTime(DateTime.Now);
-            TodoItems = (await _todoItemServices.GetTasksForTaskList(UserID, today)).ToList();
-            TodoLists = (await _todoListService.GetLists(UserID)).ToList();
-            AppUser = await _userService.Read(UserID);
+            TodoItems = (await _todoItemServices.GetTasksForTaskList(UserId, today)).ToList();
+            TodoLists = (await _todoListService.GetLists(UserId)).ToList();
+            AppUser = await _userService.Read(UserId);
         }
         public async Task<IActionResult> OnPostCreateTask()
         {
+            foreach (var key in ModelState.Keys.Where(k => !k.StartsWith("TodoItem")).ToList())
+                ModelState.Remove(key);
+
             if (!ModelState.IsValid)
             {
-                TodoLists = (await _todoListService.GetLists(UserID)).ToList();
-                TodoItems = (await _todoItemServices.GetTasks(UserID)).ToList();
+                TodoLists = (await _todoListService.GetLists(UserId)).ToList();
+                TodoItems = (await _todoItemServices.GetTasks(UserId)).ToList();
                 return Page();
             }
 
-            TodoItem.CreatedAt = DateTime.Now;
-            TodoItem.UserID = UserID;
-            await _todoItemServices.Insert(TodoItem);
+            await _todoItemServices.Insert(TodoItem, UserId);
 
             return RedirectToPage();
         }
         public async Task<IActionResult> OnGetTasksForList(DateOnly date)
         {
-            var items = await _todoItemServices.GetTasksForTaskList(UserID, date);
+            var items = await _todoItemServices.GetTasksForTaskList(UserId, date);
             return new JsonResult(items);
         }
         public async Task<IActionResult> OnPostCreateCollectionList()
         {
+            foreach (var key in ModelState.Keys.Where(k => !k.StartsWith("TodoList")).ToList())
+                ModelState.Remove(key);
+
             if (!ModelState.IsValid)
             {
                 return Page();
             }
-            TodoList.UserId = UserID;
+            TodoList.UserId = UserId;
             await _todoListService.Insert(TodoList);
-            TodoLists = (await _todoListService.GetLists(UserID)).ToList();
+            TodoLists = (await _todoListService.GetLists(UserId)).ToList();
             return Page();
         }
         public async Task<IActionResult> OnPostRenameCollectionList()
@@ -91,7 +96,7 @@ namespace Lace.Pages
 
         public async Task<IActionResult> OnPostSettingsDelete()
         {
-            await _userService.Delete(UserID);
+            await _userService.Delete(UserId);
             await HttpContext.SignOutAsync();
             return RedirectToPage("/Index");
         }

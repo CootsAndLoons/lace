@@ -19,7 +19,7 @@ public class FakeTodoItemRepo : ITodoItemRepository
         List<TodoItem> returnItems = new();
         foreach (var item in _todoItems)
         {
-            if (item.UserID == id)
+            if (item.UserId == id)
             {
                 returnItems.Add(item);
             }
@@ -37,7 +37,7 @@ public class FakeTodoItemRepo : ITodoItemRepository
         TodoItem? found = null;
         foreach (var item in _todoItems)
         {
-            if (item.TodoTaskID == id)
+            if (item.TodoTaskId == id)
             {
                 found = item;
                 break;
@@ -56,7 +56,7 @@ public class FakeTodoItemRepo : ITodoItemRepository
     {
         for (int i = 0; i < _todoItems.Count; i++)
         {
-            if (_todoItems[i].TodoTaskID == todoItem.TodoTaskID)
+            if (_todoItems[i].TodoTaskId == todoItem.TodoTaskId)
             {
                 _todoItems[i] = todoItem;
                 return Task.CompletedTask;

@@ -12,8 +12,11 @@ public class TodoItemServices
         _todoRepo = todoItemRepository;
     }
 
-    public async Task Insert(TodoItem todoItem)
+    public async Task Insert(TodoItem todoItem, int userId)
     {
+        todoItem.CreatedAt = DateTime.Now;
+        todoItem.UserId = userId;
+        todoItem.Status = Status.Pending;
         await _todoRepo.Insert(todoItem);
     }
 

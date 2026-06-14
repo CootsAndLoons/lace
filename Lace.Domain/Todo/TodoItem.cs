@@ -7,26 +7,23 @@ namespace Lace.Domain.Todo;
 public enum Status
 {
     Pending,
+    InProgress,
     Completed
 }
 
-public partial class TodoItem
+public class TodoItem
 {
-    public int TodoTaskID { get; set; }
+    public int TodoTaskId { get; set; }
     [Required]
     public string Title { get; set; } = null!;
 
     public string? Description { get; set; }
 
     public DateOnly? DueDate { get; set; }
+    public TimeOnly? StartTime { get; set; }
     public TimeOnly? DueTime { get; set; }
-    [Required]
-    public bool IsAllDay { get; set; }
-    [Required]
     public Status Status { get; set; }
-    [Required]
     public DateTime CreatedAt { get; set; }
-    [Required]
-    public int UserID { get; set; }
+    public int UserId { get; set; }
     public int? TodoListId { get; set; }
 }

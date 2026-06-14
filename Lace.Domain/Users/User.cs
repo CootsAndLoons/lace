@@ -5,7 +5,7 @@ namespace Lace.Domain.Users;
 
 public abstract class User
 {
-    public int UserID { get; set; }
+    public int UserId { get; set; }
     [Required, EmailAddress]
     public required string Email { get; set; }
     public required string PasswordHash { get; set; }

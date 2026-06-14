@@ -1,7 +1,7 @@
 @model Lace.Pages.AppModel
 
 <section id="overlay" class="hidden">
-    <div class="overlay-sidebar">
+    <div class="overlay-sidebar hidden" id="overlay-sidebar">
         <button id="voice-input-toggle"></button>
         <button id="collections-toggle"></button>
         <button id="settings-toggle"></button>
@@ -21,13 +21,13 @@
                 <input asp-for="TodoItem.DueDate" type="date" />
                 <span asp-validation-for="TodoItem.DueDate"></span>
 
+                <label asp-for="TodoItem.StartTime"></label>
+                <input asp-for="TodoItem.StartTime" type="time" />
+                <span asp-validation-for="TodoItem.StartTime"></span>
+
                 <label asp-for="TodoItem.DueTime"></label>
                 <input asp-for="TodoItem.DueTime" type="time" />
                 <span asp-validation-for="TodoItem.DueTime"></span>
-
-                <label asp-for="TodoItem.IsAllDay"></label>
-                <input asp-for="TodoItem.IsAllDay" type="checkbox" />
-                <span asp-validation-for="TodoItem.IsAllDay"></span>
 
                 <select asp-for="TodoItem.TodoListId">
                     @if (Model.TodoLists.Count < 1)
@@ -42,16 +42,7 @@
                             <option value="@list.TodoListId">@list.Name</option>
                         }
                     }
-
                 </select>
-
-                <label asp-for="TodoItem.Status"></label>
-                <select asp-for="TodoItem.Status">
-                    <option value="">-- Select Status --</option>
-                    <option value="Pending">pending</option>
-                    <option value="Completed">completed</option>
-                </select>
-                <span asp-validation-for="TodoItem.Status"></span>
 
                 <button type="submit">Submit</button>
             </form>

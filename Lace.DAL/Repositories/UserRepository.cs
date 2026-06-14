@@ -32,7 +32,7 @@ public class UserRepository : IUserRepository
     public async Task Delete(int id)
     {
         using var connection = _databaseFactory.GetConnection();
-        string cmd = "DELETE FROM [User] WHERE UserID = @Id";
+        string cmd = "DELETE FROM [User] WHERE UserId = @Id";
 
         await connection.ExecuteAsync(cmd, new { Id = id });
     }
@@ -53,7 +53,7 @@ public class UserRepository : IUserRepository
     public async Task<ExtendedUser?> Read(int id)
     {
         using var connection = _databaseFactory.GetConnection();
-        string cmd = "SELECT * FROM [User] WHERE UserID = @Id";
+        string cmd = "SELECT * FROM [User] WHERE UserId = @Id";
         return await connection.QueryFirstOrDefaultAsync<ExtendedUser>(cmd, new { Id = id });
     }
     public async Task<int> CheckEmail(string email)
@@ -66,7 +66,7 @@ public class UserRepository : IUserRepository
     public async Task<LoginResultDTO?> GetUserIDAndPasswordHash(string email)
     {
         using var connection = _databaseFactory.GetConnection();
-        string cmd = "SELECT UserID, PasswordHash FROM [User] WHERE Email = @Email";
+        string cmd = "SELECT UserId, PasswordHash FROM [User] WHERE Email = @Email";
         return await connection.QueryFirstOrDefaultAsync<LoginResultDTO?>(cmd, new { @Email = email });
     }
 }

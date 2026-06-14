@@ -29,7 +29,7 @@ namespace Lace
 
         public async Task<IActionResult> OnPostEdit(TodoItem todoItem, int id)
         {
-            todoItem.TodoTaskID = id;
+            todoItem.TodoTaskId = id;
             await _todoItemServices.Update(todoItem);
             return RedirectToPage("/App");
         }
