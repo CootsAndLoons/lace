@@ -39,7 +39,7 @@ body {
 }
 
 .grid-container {
-  background-color: #fff;
+  background-color: #f0f0f0;
   gap: 3px;
   height: 100vh;
   display: grid;

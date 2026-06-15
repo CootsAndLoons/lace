@@ -13,7 +13,27 @@ async function fetchTasks() {
   var items = await response.json();
   document.getElementById("todolist-items").innerHTML = items
     .map(function (item) {
-      return '<p class="todolist-item">' + item.title + "</p>";
+      var statusClass =
+        item.status === "Completed"
+          ? "status-completed"
+          : item.status === "PastDue"
+            ? "status-pastdue"
+            : "status-pending";
+      return (
+        '<div class="todolist-item">' +
+        "<p>" +
+        item.title +
+        "</p>" +
+        '<div class="todolist-status">' +
+        '<span class="status-light ' +
+        statusClass +
+        '"></span>' +
+        "<p>" +
+        item.status +
+        "</p>" +
+        "</div>" +
+        "</div>"
+      );
     })
     .join("");
 }

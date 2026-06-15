@@ -1,26 +1,90 @@
-.todolist-header {
-  display: flex;
-  flex-direction: column;
+#todolist {
+  position: relative;
 }
 
-.todolist-header-datepart {
+.todolist-item {
+  color: #f0f0f0;
   display: flex;
-  justify-content: space-around;
+  padding: 5px 10px;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  transition:
+    background-color 0.3s,
+    border-bottom 0.3s,
+    color 0.3s;
 }
 
-.todolist-header-datepart p {
+.todolist-item:hover {
+  cursor: pointer;
+  background-color: #f0f0f0;
+  color: #161616;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.todolist-item p {
   margin: 0;
 }
 
-#todolist {
-  color: antiquewhite;
+.todolist-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
-#toggle-today {
-  align-self: center;
-  margin-top: 6px;
+.status-light {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
 }
 
-#todolist hr {
-  margin: 4px 0;
+.status-pending {
+  background-color: #e6c33a;
+  animation: pulse 3s ease-in-out infinite;
+}
+
+.status-pastdue {
+  background-color: #e53935;
+  animation: pulse 3s ease-in-out infinite;
+}
+
+.status-completed {
+  background-color: #4caf50;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+.list-button {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 10px;
+  background-color: #161616;
+  color: #f0f0f0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+
+.list-button:hover {
+  background-color: #f0f0f0;
+  color: #161616;
+}
+
+.list-button:active {
+  background-color: #f0f0f0;
+  color: #161616;
+  opacity: 0.7;
 }
