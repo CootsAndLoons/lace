@@ -6,22 +6,40 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  backdrop-filter: blur(4px);
 }
 
 #overlay-box {
   background-color: #161616;
   width: 60%;
   height: 60%;
+  display: flex;
 }
 
 .overlay-sidebar {
   display: flex;
   flex-direction: column;
+  width: 100px;
+  flex-shrink: 0;
+  background-color: #1a1a1a;
+}
+
+.overlay-sidebar > button {
+  border: none;
+  height: 100px;
+  background-color: #1a1a1a;
+  color: #fff;
+}
+
+.overlay-sidebar > button.selected {
+  background-color: #2a2a2a;
+  color: #000;
 }
 
 .overlay-content {
   height: 100%;
   width: 100%;
+  background-color: #2a2a2a;
 }
 
 .hidden {

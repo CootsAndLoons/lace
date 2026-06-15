@@ -1,12 +1,39 @@
 @model Lace.Pages.AppModel
 
 <section id="overlay" class="hidden">
-    <div class="overlay-sidebar hidden" id="overlay-sidebar">
-        <button id="voice-input-toggle"></button>
-        <button id="collections-toggle"></button>
-        <button id="settings-toggle"></button>
-    </div>
     <div class="overlay-box" id="overlay-box">
+        <div class="overlay-sidebar hidden" id="overlay-sidebar">
+            <button id="voice-input-toggle" class="selected">
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                     class="lucide lucide-audio-lines-icon lucide-audio-lines">
+                    <path d="M2 10v3" />
+                    <path d="M6 6v11" />
+                    <path d="M10 3v18" />
+                    <path d="M14 8v7" />
+                    <path d="M18 5v13" />
+                    <path d="M22 10v3" />
+                </svg>
+            </button>
+            <button id="collections-toggle">
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                     class="lucide lucide-blocks-icon lucide-blocks">
+                    <path
+                    d="M10 22V7a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a1 1 0 0 0-1-1H2" />
+                    <rect x="14" y="2" width="8" height="8" rx="1" />
+                </svg>
+            </button>
+            <button id="settings-toggle">
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                     class="lucide lucide-settings-icon lucide-settings">
+                    <path
+                    d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" />
+                    <circle cx="12" cy="12" r="3" />
+                </svg>
+            </button>
+        </div>
         <div class="overlay-content hidden" id="content-addItem">
             <form method="POST" asp-page-handler="CreateTask">
                 <label asp-for="TodoItem.Title"></label>
