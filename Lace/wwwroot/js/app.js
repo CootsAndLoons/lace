@@ -38,4 +38,5 @@ document.addEventListener("DOMContentLoaded", function () {
     },
   });
   datepicker.render();
+  fetchTasks();
 });

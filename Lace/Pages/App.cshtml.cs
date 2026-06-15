@@ -35,7 +35,6 @@ namespace Lace.Pages
         public async Task OnGet()
         {
             var today = DateOnly.FromDateTime(DateTime.Now);
-            TodoItems = (await _todoItemServices.GetTasksForTaskList(UserId, today)).ToList();
             TodoLists = (await _todoListService.GetLists(UserId)).ToList();
             AppUser = await _userService.Read(UserId);
         }

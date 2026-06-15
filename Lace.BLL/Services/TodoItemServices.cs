@@ -44,7 +44,6 @@ public class TodoItemServices
     {
         var itemsNoDate = await _todoRepo.GetTaskWithoutDate(userId);
         var itemsWithDate = await _todoRepo.GetTaskByDate(userId, date);
-
         return itemsWithDate.Concat(itemsNoDate);
     }
 }

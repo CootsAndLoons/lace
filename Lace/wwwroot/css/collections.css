@@ -4,8 +4,8 @@
   height: 100%;
   display: grid;
   grid-template-columns: 0.3fr 1fr;
-  grid-template-rows: 1fr 0.2fr;
-  grid-template-areas: "box1 box2" "box1 box3";
+  grid-template-rows: 1fr;
+  grid-template-areas: "box1 box2";
 }
 .grid-collection {
   background-color: #2a2a2a;

@@ -1,8 +1,6 @@
 const inputs = document.querySelectorAll(".editableUponDoubleClickInput");
 inputs.forEach((input) => {
   input.addEventListener("dblclick", () => {
-    console.log("double clicked!!!");
-
     input.removeAttribute("readonly");
   });
   input.addEventListener("blur", () => {
@@ -27,9 +25,7 @@ inputs.forEach((input) => {
     }
   });
   input.addEventListener("click", () => {
-    fetch(
-      `/App?handler=CollectionListItems&listId=${input.dataset.listId}`,
-    )
+    fetch(`/App?handler=CollectionListItems&listId=${input.dataset.listId}`)
       .then((response) => response.json())
       .then((items) => {
         var container = document.getElementById("list-items");
