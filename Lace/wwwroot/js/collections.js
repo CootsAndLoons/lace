@@ -5,9 +5,7 @@ inputs.forEach((input) => {
   });
   input.addEventListener("blur", () => {
     if (!input.hasAttribute("readonly")) {
-      var token = document.querySelector(
-        'input[name="__RequestVerificationToken"]',
-      ).value;
+      var token = document.querySelector('input[name="__RequestVerificationToken"]').value;
       var formData = new FormData();
       formData.append("__RequestVerificationToken", token);
       formData.append("TodoList.TodoListId", input.dataset.listId);

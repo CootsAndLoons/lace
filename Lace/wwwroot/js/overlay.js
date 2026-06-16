@@ -9,9 +9,7 @@ function ShowOverlay(mode) {
   var overlay = document.getElementById("overlay");
   var sidebar = document.getElementById("overlay-sidebar");
 
-  document
-    .querySelectorAll(".overlay-content")
-    .forEach((el) => el.classList.add("hidden"));
+  document.querySelectorAll(".overlay-content").forEach((el) => el.classList.add("hidden"));
 
   if (mode === "addItem") {
     sidebar.classList.add("hidden");
@@ -27,9 +25,7 @@ function ShowOverlay(mode) {
 
 function CloseOverlay() {
   document.getElementById("overlay-sidebar").classList.add("hidden");
-  document
-    .querySelectorAll(".overlay-content")
-    .forEach((el) => el.classList.add("hidden"));
+  document.querySelectorAll(".overlay-content").forEach((el) => el.classList.add("hidden"));
   document.getElementById("overlay").classList.add("hidden");
 }
 

@@ -105,5 +105,15 @@ namespace Lace.Pages
             await _userService.Update(AppUser);
             return RedirectToPage();
         }
+
+        public async Task<IActionResult> OnPostToggleStatus(int todoTaskId)
+        {
+            var item = await _todoItemServices.GetTodoItem(todoTaskId);
+            if (item == null || item.UserId != UserId)
+                return new NotFoundResult();
+
+            await _todoItemServices.ToggleStatus(item);
+            return new OkResult();
+        }
     }
 }

@@ -40,10 +40,39 @@ public class TodoItemServices
         await _todoRepo.UpdateItem(todoItem);
     }
 
+    public async Task ToggleStatus(TodoItem item)
+    {
+        if (item.Status == Status.Completed)
+        {
+            item.Status = Status.Pending;
+            item.CompletedAt = null;
+        }
+        else
+        {
+            item.Status = Status.Completed;
+            item.CompletedAt = DateOnly.FromDateTime(DateTime.Now);
+        }
+        await _todoRepo.UpdateItem(item);
+    }
+
     public async Task<IEnumerable<TodoItem>> GetTasksForTaskList(int userId, DateOnly date)
     {
-        var itemsNoDate = await _todoRepo.GetTaskWithoutDate(userId);
-        var itemsWithDate = await _todoRepo.GetTaskByDate(userId, date);
-        return itemsWithDate.Concat(itemsNoDate);
+        var today = DateOnly.FromDateTime(DateTime.Now);
+        var items = (await _todoRepo.GetTasksForDate(userId, date)).ToList();
+
+        foreach (var item in items)
+        {
+            if (item.DueDate < date && item.Status == Status.Pending)
+            {
+                item.Status = Status.PastDue;
+                await _todoRepo.UpdateItem(item);
+            }
+            else if (item.DueDate == date && item.Status != Status.Completed)
+            {
+                item.Status = Status.Pending;
+                await _todoRepo.UpdateItem(item);
+            }
+        }
+        return items;
     }
 }

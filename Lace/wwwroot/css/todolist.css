@@ -2,8 +2,24 @@
   position: relative;
 }
 
-.todolist-item {
+p {
+  margin: 0;
+}
+
+.hover-invert {
   color: #f0f0f0;
+  cursor: pointer;
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+
+.hover-invert:hover {
+  background-color: #f0f0f0;
+  color: #161616;
+}
+
+.todolist-item {
   display: flex;
   padding: 5px 10px;
   justify-content: space-between;
@@ -16,9 +32,6 @@
 }
 
 .todolist-item:hover {
-  cursor: pointer;
-  background-color: #f0f0f0;
-  color: #161616;
   border-bottom: 1px solid rgba(0, 0, 0, 0.06);
 }
 
@@ -70,21 +83,15 @@
   right: 0;
   padding: 10px;
   background-color: #161616;
-  color: #f0f0f0;
   border: 1px solid rgba(255, 255, 255, 0.1);
-  cursor: pointer;
-  transition:
-    background-color 0.3s,
-    color 0.3s;
-}
-
-.list-button:hover {
-  background-color: #f0f0f0;
-  color: #161616;
 }
 
 .list-button:active {
-  background-color: #f0f0f0;
-  color: #161616;
   opacity: 0.7;
+}
+
+.collapsible {
+  display: flex;
+  border: none;
+  width: 100%;
 }

@@ -26,6 +26,7 @@ public class TodoItem
     [JsonConverter(typeof(JsonStringEnumConverter))]
     public Status Status { get; set; }
     public DateTime CreatedAt { get; set; }
+    public DateOnly? CompletedAt { get; set; }
     public int UserId { get; set; }
     public int? TodoListId { get; set; }
 }

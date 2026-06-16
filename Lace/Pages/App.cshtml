@@ -14,8 +14,36 @@
     <div class="grid-item" style="grid-area: box1">box1</div>
     <div id="datepicker" class="grid-item box3" style="grid-area: box3"></div>
     <div id="todolist" class="grid-item" style="grid-area: todolist">
-        <div id="todolist-items"></div>
-        <button class="list-button" type="button" onclick="ShowOverlay('addItem')">Add Task</button>
+        <div id="todolist-items">
+            <div class="collapsible hover-invert">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                     class="lucide lucide-chevron-down-icon lucide-chevron-down">
+                    <path d="m6 9 6 6 6-6" />
+                </svg>
+                <p>Past Due</p>
+            </div>
+            <div id="todolist-items-pastdue" class="content"></div>
+            <div class="collapsible hover-invert">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                     class="lucide lucide-chevron-down-icon lucide-chevron-down">
+                    <path d="m6 9 6 6 6-6" />
+                </svg>
+                <p>Pending</p>
+            </div>
+            <div id="todolist-items-pending" class="content"></div>
+            <div class="collapsible hover-invert">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                     class="lucide lucide-chevron-down-icon lucide-chevron-down">
+                    <path d="m6 9 6 6 6-6" />
+                </svg>
+                <p>Completed</p>
+            </div>
+            <div id="todolist-items-complete" class="content"></div>
+        </div>
+        <button class="list-button hover-invert" type="button" onclick="ShowOverlay('addItem')">Add Task</button>
     </div>
     <div id="calendar" class="grid-item" style="grid-area: calendar"></div>
 </div>

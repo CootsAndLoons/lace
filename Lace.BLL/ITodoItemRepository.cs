@@ -10,6 +10,5 @@ public interface ITodoItemRepository
     public Task<TodoItem?> GetTodoItem(int id);
     public Task DeleteItem(int id);
     public Task UpdateItem(TodoItem todoItem);
-    public Task<IEnumerable<TodoItem>> GetTaskWithoutDate(int userId);
-    public Task<IEnumerable<TodoItem>> GetTaskByDate(int userId, DateOnly date);
+    public Task<IEnumerable<TodoItem>> GetTasksForDate(int userId, DateOnly date);
 }

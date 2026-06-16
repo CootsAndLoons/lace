@@ -1,5 +1,6 @@
 var calendar;
 var datepicker;
+var coll = document.getElementsByClassName("collapsible");
 
 document.addEventListener("DOMContentLoaded", function () {
   var calendarEl = document.getElementById("calendar");
