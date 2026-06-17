@@ -9,9 +9,7 @@ document.addEventListener("DOMContentLoaded", function () {
     headerToolbar: false,
     allDaySlot: false,
     nowIndicator: true,
-    dateClick: function (info) {
-      alert(info.date);
-    },
+    dateClick: function (info) {},
   });
   calendar.render();
 
@@ -40,4 +38,18 @@ document.addEventListener("DOMContentLoaded", function () {
   });
   datepicker.render();
   fetchTasks();
+
+  var clockEl = document.getElementById("clock");
+  clockEl.innerHTML = '<p id="clock-date"></p><p id="clock-time"></p>';
+  var clockDateEl = document.getElementById("clock-date");
+  var clockTimeEl = document.getElementById("clock-time");
+  function updateClock() {
+    var now = new Date();
+    var date = String(now.getDate()).padStart(2, "0");
+    var month = now.toLocaleString("default", { month: "long" });
+    clockDateEl.textContent = date + " " + month;
+    clockTimeEl.textContent = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0") + ":" + String(now.getSeconds()).padStart(2, "0");
+  }
+  updateClock();
+  setInterval(updateClock, 1000);
 });

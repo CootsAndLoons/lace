@@ -29,6 +29,18 @@ async function fetchTasks() {
   document.getElementById("todolist-items-pastdue").innerHTML = renderItems(pastdue);
   document.getElementById("todolist-items-pending").innerHTML = renderItems(pending);
   document.getElementById("todolist-items-complete").innerHTML = renderItems(completed);
+
+  calendar.removeAllEvents();
+  items.forEach(function (item) {
+    if (item.startTime && item.dueTime && item.dueDate) {
+      calendar.addEvent({
+        id: item.todoTaskId,
+        title: item.title,
+        start: item.dueDate + "T" + item.startTime,
+        end: item.dueDate + "T" + item.dueTime,
+      });
+    }
+  });
 }
 
 async function toggleStatus(id) {
