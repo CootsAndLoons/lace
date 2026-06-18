@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations;
 using BCryptTool = BCrypt.Net.BCrypt;
 namespace Lace.Domain.Users;
 
-public abstract class User
+public class LaceUser
 {
     public int UserId { get; set; }
     [Required, EmailAddress]

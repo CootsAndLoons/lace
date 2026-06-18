@@ -13,18 +13,14 @@ public class UserService
 
     public async Task Insert(RegisterDTO registerUser)
     {
-        var user = new ExtendedUser
+        var user = new LaceUser
         {
             Email = registerUser.Email,
-            PasswordHash = User.HashPassword(registerUser.Password),
-            DateOfBirth = registerUser.DateOfBirth,
-            Location = registerUser.Location,
-            Occupation = registerUser.Occupation,
-            ComPreference = registerUser.ComPreference
+            PasswordHash = LaceUser.HashPassword(registerUser.Password),
         };
         await _userRepo.Insert(user);
     }
-    public async Task<ExtendedUser> Read(int id)
+    public async Task<LaceUser> Read(int id)
     {
         return await _userRepo.Read(id);
     }
@@ -40,7 +36,7 @@ public class UserService
     {
         await _userRepo.Delete(id);
     }
-    public async Task Update(ExtendedUser user)
+    public async Task Update(LaceUser user)
     {
         await _userRepo.Update(user);
     }
@@ -50,7 +46,7 @@ public class UserService
             return null;
 
         LoginResultDTO? loginResult = await _userRepo.GetUserIDAndPasswordHash(loginDTO.Email);
-        if (loginResult is null || !await User.VerifyPassword(loginDTO.Password, loginResult.PasswordHash))
+        if (loginResult is null || !await LaceUser.VerifyPassword(loginDTO.Password, loginResult.PasswordHash))
             return null;
         return Convert.ToString(loginResult.UserId);
     }

@@ -5,10 +5,10 @@ namespace Lace.BLL;
 
 public interface IUserRepository
 {
-    public Task Insert(User user);
+    public Task Insert(LaceUser user);
     public Task Delete(int id);
-    public Task Update(ExtendedUser user);
-    public Task<ExtendedUser?> Read(int id);
+    public Task Update(LaceUser user);
+    public Task<LaceUser?> Read(int id);
     public Task<int> CheckEmail(string email);
     public Task<LoginResultDTO?> GetUserIDAndPasswordHash(string email);
 }

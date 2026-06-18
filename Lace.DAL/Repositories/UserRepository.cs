@@ -12,21 +12,15 @@ public class UserRepository : IUserRepository
     {
         _databaseFactory = databaseFactory;
     }
-    public async Task Insert(User user)
+    public async Task Insert(LaceUser user)
     {
-        var extendedUser = user as ExtendedUser;
-
         using var connection = _databaseFactory.GetConnection();
-        string cmd = "INSERT INTO [User] (Email, PasswordHash, DateOfBirth, Location, Occupation, CommunicationPreference) VALUES (@Email, @PasswordHash, @DateOfBirth, @Location, @Occupation, @CommunicationPreference)";
+        string cmd = "INSERT INTO [User] (Email, PasswordHash) VALUES (@Email, @PasswordHash)";
 
         await connection.ExecuteAsync(cmd, new
         {
             user.Email,
             user.PasswordHash,
-            DateOfBirth = extendedUser?.DateOfBirth?.ToDateTime(TimeOnly.MinValue),
-            extendedUser?.Location,
-            extendedUser?.Occupation,
-            CommunicationPreference = extendedUser?.ComPreference.ToString()
         });
     }
     public async Task Delete(int id)
@@ -36,25 +30,23 @@ public class UserRepository : IUserRepository
 
         await connection.ExecuteAsync(cmd, new { Id = id });
     }
-    public async Task Update(ExtendedUser user)
+    public async Task Update(LaceUser user)
     {
         using var connection = _databaseFactory.GetConnection();
-        string cmd = "UPDATE [User] SET Email = @Email, DateOfBirth = @DateOfBirth, Location = @Location, Occupation = @Occupation, CommunicationPreference = @CommunicationPreference";
+        string cmd = "UPDATE [User] SET Email = @Email, PasswordHash = @PasswordHash WHERE UserId = @UserId";
 
         await connection.ExecuteAsync(cmd, new
         {
-            Email = user.Email,
-            DateOfBirth = user.DateOfBirth,
-            Location = user.Location,
-            Occupation = user.Occupation,
-            CommunicationPreference = user.ComPreference
+            user.Email,
+            user.PasswordHash,
+            user.UserId,
         });
     }
-    public async Task<ExtendedUser?> Read(int id)
+    public async Task<LaceUser?> Read(int id)
     {
         using var connection = _databaseFactory.GetConnection();
-        string cmd = "SELECT * FROM [User] WHERE UserId = @Id";
-        return await connection.QueryFirstOrDefaultAsync<ExtendedUser>(cmd, new { Id = id });
+        string cmd = "SELECT UserId, Email, PasswordHash FROM [User] WHERE UserId = @Id";
+        return await connection.QueryFirstOrDefaultAsync<LaceUser>(cmd, new { Id = id });
     }
     public async Task<int> CheckEmail(string email)
     {
@@ -67,6 +59,6 @@ public class UserRepository : IUserRepository
     {
         using var connection = _databaseFactory.GetConnection();
         string cmd = "SELECT UserId, PasswordHash FROM [User] WHERE Email = @Email";
-        return await connection.QueryFirstOrDefaultAsync<LoginResultDTO?>(cmd, new { @Email = email });
+        return await connection.QueryFirstOrDefaultAsync<LoginResultDTO?>(cmd, new { Email = email });
     }
 }

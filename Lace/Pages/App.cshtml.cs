@@ -27,7 +27,9 @@ namespace Lace.Pages
         [BindProperty]
         public TodoList TodoList { get; set; }
         [BindProperty]
-        public ExtendedUser AppUser { get; set; }
+        public LaceUser AppUser { get; set; }
+        [BindProperty]
+        public string? NewPassword { get; set; }
 
         public int UserId => int.Parse(HttpContext.User.FindFirst("id")!.Value);
         public List<TodoItem> TodoItems { get; set; }
@@ -102,7 +104,13 @@ namespace Lace.Pages
 
         public async Task<IActionResult> OnPostSettingsUpdate()
         {
-            await _userService.Update(AppUser);
+            var existing = await _userService.Read(UserId);
+            existing.Email = AppUser.Email;
+
+            if (!string.IsNullOrWhiteSpace(NewPassword))
+                existing.PasswordHash = LaceUser.HashPassword(NewPassword);
+
+            await _userService.Update(existing);
             return RedirectToPage();
         }
 

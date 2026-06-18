@@ -8,8 +8,4 @@ public record class RegisterDTO
     public required string Email { get; set; }
     [Required]
     public required string Password { get; set; }
-    public DateOnly? DateOfBirth { get; set; }
-    public string? Location { get; set; }
-    public string? Occupation { get; set; }
-    public CommunicationPreference? ComPreference { get; set; }
 }
