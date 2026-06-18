@@ -23,6 +23,7 @@ builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<UserService>();
 builder.Services.AddScoped<IDatabaseFactory, MSSQLProduct>();
 builder.Services.AddScoped<ITodoListRepository, TodoListRepository>();
+builder.Services.AddScoped<ICollectionItemRepository, CollectionItemRepository>();
 builder.Services.AddScoped<TodoListService>();
 
 var app = builder.Build();

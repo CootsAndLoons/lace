@@ -1,5 +1,35 @@
 var currentDateEl;
 
+function showToastMessage(message) {
+  var existing = document.querySelector(".toast-container");
+  if (existing) existing.remove();
+
+  var container = document.createElement("div");
+  container.className = "toast-container";
+  container.innerHTML =
+    '<p class="toast-message">' +
+    message +
+    "</p>" +
+    '<button class="toast-close">&times;</button>';
+  document.body.appendChild(container);
+
+  var closeBtn = container.querySelector(".toast-close");
+  var timer;
+
+  function hide() {
+    clearTimeout(timer);
+    container.style.visibility = "hidden";
+    container.style.opacity = 0;
+    container.style.transform = "translateX(20px)";
+  }
+
+  closeBtn.addEventListener("click", hide);
+  container.style.visibility = "visible";
+  container.style.opacity = 1;
+  container.style.transform = "translateX(0)";
+  timer = setTimeout(hide, 3000);
+}
+
 function renderItems(items) {
   return items
     .map(function (item) {
@@ -90,6 +120,37 @@ document.addEventListener("DOMContentLoaded", function () {
 
   document.querySelector("#content-addItem form").addEventListener("submit", function (e) {
     e.preventDefault();
+
+    var dateInput = this.querySelector('input[name="TodoItem.DueDate"]');
+    var startInput = this.querySelector('input[name="TodoItem.StartTime"]');
+    var endInput = this.querySelector('input[name="TodoItem.DueTime"]');
+
+    if (dateInput.value) {
+      var now = new Date();
+      var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      var picked = new Date(dateInput.value + "T00:00:00");
+
+      if (picked.getTime() < today.getTime()) {
+        showToastMessage("Cannot schedule tasks for a past date.");
+        return;
+      }
+
+      if (startInput.value && picked.getTime() === today.getTime()) {
+        var parts = startInput.value.split(":");
+        var chosenMinutes = parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10);
+        var nowMinutes = now.getHours() * 60 + now.getMinutes();
+        if (chosenMinutes < nowMinutes) {
+          showToastMessage("Cannot schedule tasks in the past.");
+          return;
+        }
+      }
+    }
+
+    if (startInput.value && endInput.value && endInput.value <= startInput.value) {
+      showToastMessage("End time must be after start time.");
+      return;
+    }
+
     var formData = new FormData(this);
     fetch("/App?handler=CreateTask", {
       method: "POST",

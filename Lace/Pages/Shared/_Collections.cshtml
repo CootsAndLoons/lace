@@ -9,11 +9,17 @@
                        data-list-id="@item.TodoListId" />
             }
         </div>
-        <button type="button" class="collection-bottom-btn hover-invert" onclick="ShowOverlay('addList')">Add list</button>
+        <div class="collection-bottom-actions">
+            <button type="button" class="collection-action-btn hover-invert" onclick="ShowOverlay('addList')">Add list</button>
+            <button type="button" id="collection-delete-list-btn" class="settings-btn-danger hidden" onclick="deleteSelectedList()">Delete list</button>
+        </div>
     </div>
     <div id="list-items" class="grid-collection collection-items" style="grid-area: box2">
         <div id="list-items-scroll" class="collection-list-scroll"></div>
-        <button type="button" id="collection-add-task-btn" class="collection-bottom-btn hover-invert hidden" onclick="addTaskToSelectedList()">Add</button>
+        <div id="collection-box2-actions" class="collection-bottom-actions hidden">
+            <button type="button" class="collection-action-btn hover-invert" onclick="addCollectionItem()">Add item</button>
+            <button type="button" class="collection-action-btn hover-invert" onclick="applyCollection()">Apply to day</button>
+        </div>
     </div>
 </div>
 

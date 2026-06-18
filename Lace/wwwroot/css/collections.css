@@ -50,3 +50,32 @@
   background-color: #f0f0f0;
   color: #000;
 }
+
+.collection-bottom-actions {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+}
+
+.collection-action-btn {
+  flex: 1;
+  padding: 10px;
+  background-color: #1a1a1a;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.85rem;
+}
+
+.collection-item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.collection-item-delete {
+  background: none;
+  border: none;
+  font-size: 1.1rem;
+  padding: 2px 6px;
+}

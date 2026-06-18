@@ -27,6 +27,8 @@ namespace Lace.Pages
         [BindProperty]
         public TodoList TodoList { get; set; }
         [BindProperty]
+        public CollectionItem CollectionItem { get; set; }
+        [BindProperty]
         public LaceUser AppUser { get; set; }
         [BindProperty]
         public string? NewPassword { get; set; }
@@ -85,7 +87,7 @@ namespace Lace.Pages
         }
         public async Task<IActionResult> OnGetCollectionListItems(int listId)
         {
-            var items = await _todoListService.GetItemsFromList(listId);
+            var items = await _todoListService.GetCollectionItems(listId);
             return new JsonResult(items);
         }
 
@@ -121,6 +123,39 @@ namespace Lace.Pages
                 return new NotFoundResult();
 
             await _todoItemServices.ToggleStatus(item);
+            return new OkResult();
+        }
+
+        public async Task<IActionResult> OnPostDeleteCollectionList(int listId)
+        {
+            await _todoListService.DeleteList(listId);
+            return new OkResult();
+        }
+
+        public async Task<IActionResult> OnPostDeleteCollectionItem(int collectionItemId)
+        {
+            await _todoListService.DeleteCollectionItem(collectionItemId);
+            return new OkResult();
+        }
+
+        public async Task<IActionResult> OnPostCreateCollectionItem()
+        {
+            foreach (var key in ModelState.Keys.Where(k => !k.StartsWith("CollectionItem")).ToList())
+                ModelState.Remove(key);
+
+            if (!ModelState.IsValid)
+                return new BadRequestResult();
+
+            await _todoListService.AddCollectionItem(CollectionItem);
+            return new OkResult();
+        }
+
+        public async Task<IActionResult> OnPostApplyCollection(int listId, string date, string? startTime)
+        {
+            var parsedDate = DateOnly.Parse(date);
+            TimeOnly? parsedStartTime = string.IsNullOrWhiteSpace(startTime) ? null : TimeOnly.Parse(startTime);
+
+            await _todoListService.ApplyCollectionToDate(listId, parsedDate, parsedStartTime, UserId);
             return new OkResult();
         }
     }

@@ -82,6 +82,24 @@
                 <button type="submit" class="overlay-btn hover-invert">Submit</button>
             </form>
         </div>
+        <div class="overlay-content hidden" id="content-addCollectionItem">
+            <form method="POST" asp-page-handler="CreateCollectionItem">
+                <label asp-for="CollectionItem.Title"></label>
+                <input asp-for="CollectionItem.Title" />
+                <span asp-validation-for="CollectionItem.Title"></span>
+
+                <label asp-for="CollectionItem.Description"></label>
+                <input asp-for="CollectionItem.Description" />
+                <span asp-validation-for="CollectionItem.Description"></span>
+
+                <label asp-for="CollectionItem.Duration">Duration (optional)</label>
+                <input asp-for="CollectionItem.Duration" type="time" />
+
+                <input asp-for="CollectionItem.TodoListId" type="hidden" id="collectionItem-listId" />
+
+                <button type="submit" class="overlay-btn hover-invert">Submit</button>
+            </form>
+        </div>
         <div class="overlay-content hidden" id="content-collections">
             <partial name="Shared/_Collections" model="Model" />
         </div>

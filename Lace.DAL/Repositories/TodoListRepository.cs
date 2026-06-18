@@ -46,4 +46,11 @@ public class TodoListRepository : ITodoListRepository
         string cmd = "SELECT * FROM TodoTask WHERE TodoListId = @ListId";
         return await connection.QueryAsync<TodoItem>(cmd, new { ListId = ListId });
     }
+
+    public async Task Delete(int listId)
+    {
+        using var connection = _databaseFactory.GetConnection();
+        await connection.ExecuteAsync("DELETE FROM CollectionItem WHERE TodoListId = @Id", new { Id = listId });
+        await connection.ExecuteAsync("DELETE FROM TodoList WHERE TodoListId = @Id", new { Id = listId });
+    }
 }

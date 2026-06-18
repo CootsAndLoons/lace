@@ -7,4 +7,5 @@ public interface ITodoListRepository
     public Task Rename(int ListId, string newName);
     public Task<int> CheckName(string name);
     public Task<IEnumerable<TodoItem>> GetItemsFromList(int ListId);
+    public Task Delete(int listId);
 }
