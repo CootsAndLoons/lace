@@ -14,6 +14,9 @@ function ShowOverlay(mode) {
   if (mode === "addItem") {
     sidebar.classList.add("hidden");
     document.getElementById("content-addItem").classList.remove("hidden");
+  } else if (mode === "addList") {
+    sidebar.classList.add("hidden");
+    document.getElementById("content-addList").classList.remove("hidden");
   } else {
     sidebar.classList.remove("hidden");
     ClearSelection();

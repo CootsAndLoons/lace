@@ -1,4 +1,4 @@
-.grid-container-collecitons {
+.grid-container-collections {
   background-color: white;
   gap: 1px;
   height: 100%;
@@ -7,6 +7,46 @@
   grid-template-rows: 1fr;
   grid-template-areas: "box1 box2";
 }
+
 .grid-collection {
   background-color: #2a2a2a;
+  position: relative;
+}
+
+.collection-list-scroll {
+  overflow-y: auto;
+  height: calc(100% - 40px);
+}
+
+.collection-bottom-btn {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 10px;
+  background-color: #1a1a1a;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.85rem;
+}
+
+.collection-list-item {
+  display: block;
+  width: 100%;
+  padding: 8px 10px;
+  background-color: transparent;
+  color: #f0f0f0;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.collection-list-item:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+}
+
+.overlay-content input.collection-list-item.selected {
+  background-color: #f0f0f0;
+  color: #000;
 }

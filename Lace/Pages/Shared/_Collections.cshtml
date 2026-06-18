@@ -1,31 +1,20 @@
 @model Lace.Pages.AppModel
 
-<div class="grid-container-collecitons">
-    <div class="grid-collection" style="grid-area: box1">
-        <button type="button" onclick="ShowOverlay('addList')">Add list</button>
-        @foreach (var item in Model.TodoLists)
-        {
-            <input type="text" value=@item.Name readonly class="editableUponDoubleClickInput"
-                   data-list-id="@item.TodoListId" />
-        }
-
-    </div>
-    <div id="list-items" class="grid-collection" style="grid-area: box2">box2</div>
-</div>
-
-@* <section id="overlay" class="hidden">
-    <div id="overlay-box">
-        <div class="overlay-content hidden" id="content-addList">
-            <form method="POST" asp-page-handler="CreateCollectionList">
-                <label asp-for="TodoList.Name"></label>
-                <input asp-for="TodoList.Name" />
-                <span asp-validation-for="TodoList.Name"></span>
-                <button type="submit">Submit</button>
-            </form>
+<div class="grid-container-collections">
+    <div class="grid-collection collection-lists" style="grid-area: box1">
+        <div class="collection-list-scroll">
+            @foreach (var item in Model.TodoLists)
+            {
+                <input type="text" value=@item.Name readonly class="editableUponDoubleClickInput collection-list-item"
+                       data-list-id="@item.TodoListId" />
+            }
         </div>
+        <button type="button" class="collection-bottom-btn hover-invert" onclick="ShowOverlay('addList')">Add list</button>
     </div>
-</section> *@
-
-
+    <div id="list-items" class="grid-collection collection-items" style="grid-area: box2">
+        <div id="list-items-scroll" class="collection-list-scroll"></div>
+        <button type="button" id="collection-add-task-btn" class="collection-bottom-btn hover-invert hidden" onclick="addTaskToSelectedList()">Add</button>
+    </div>
+</div>
 
 @Html.AntiForgeryToken()

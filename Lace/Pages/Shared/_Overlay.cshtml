@@ -74,6 +74,14 @@
                 <button type="submit" class="overlay-btn hover-invert">Submit</button>
             </form>
         </div>
+        <div class="overlay-content hidden" id="content-addList">
+            <form method="POST" asp-page-handler="CreateCollectionList">
+                <label asp-for="TodoList.Name"></label>
+                <input asp-for="TodoList.Name" />
+                <span asp-validation-for="TodoList.Name"></span>
+                <button type="submit" class="overlay-btn hover-invert">Submit</button>
+            </form>
+        </div>
         <div class="overlay-content hidden" id="content-collections">
             <partial name="Shared/_Collections" model="Model" />
         </div>

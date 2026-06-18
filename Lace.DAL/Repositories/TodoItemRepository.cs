@@ -50,7 +50,7 @@ public class TodoItemRepository : ITodoItemRepository
     public async Task<IEnumerable<TodoItem>> GetTasksForDate(int userId, DateOnly date)
     {
         using var connection = _databaseFactory.GetConnection();
-        string cmd = @"SELECT * FROM TodoTask WHERE UserId = @Id AND (
+        string cmd = @"SELECT * FROM TodoTask WHERE UserId = @Id AND TodoListId IS NULL AND (
             DueDate = @Date
             OR (DueDate < @Date AND Status IN ('Pending', 'PastDue'))
             OR (DueDate IS NULL AND Status = 'Pending')
