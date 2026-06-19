@@ -107,8 +107,8 @@ client<llm> CustomHaiku {
 client<llm> CustomCopilot{
   provider openai-generic
   options {
-    base_url "http://localhost:4141//v1"
-    model "gpt-4o-mini"
+    base_url "http://localhost:4141"
+    model "gpt-4"
     headers{
       "Content-Type" "application/json"
     }

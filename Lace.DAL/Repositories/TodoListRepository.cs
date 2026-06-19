@@ -10,12 +10,12 @@ public class TodoListRepository : ITodoListRepository
     {
         _databaseFactory = databaseFactory;
     }
-    public async Task Insert(TodoList todoList)
+    public async Task<int> Insert(TodoList todoList)
     {
         using var connection = _databaseFactory.GetConnection();
-        string cmd = "INSERT INTO TodoList (Name, UserId) VALUES (@Name, @UserId)";
+        string cmd = "INSERT INTO TodoList (Name, UserId) VALUES (@Name, @UserId); SELECT CAST(SCOPE_IDENTITY() AS INT);";
 
-        await connection.ExecuteAsync(cmd, new { todoList.Name, todoList.UserId });
+        return await connection.QuerySingleAsync<int>(cmd, new { todoList.Name, todoList.UserId });
     }
     public async Task<IEnumerable<TodoList>> GetAllLists(int UserId)
     {

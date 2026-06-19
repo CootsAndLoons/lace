@@ -24,8 +24,8 @@ type build_request_stream struct{}
 
 var StreamRequest = &build_request_stream{}
 
-// Build streaming HTTP request for CreateTodoItems (returns baml.HTTPRequest)
-func (*build_request_stream) CreateTodoItems(input string, opts ...CallOptionFunc) (baml.HTTPRequest, error) {
+// Build streaming HTTP request for ProcessUserInput (returns baml.HTTPRequest)
+func (*build_request_stream) ProcessUserInput(input string, currentDate string, currentTime string, opts ...CallOptionFunc) (baml.HTTPRequest, error) {
 
 	var callOpts callOption
 	for _, opt := range opts {
@@ -41,7 +41,7 @@ func (*build_request_stream) CreateTodoItems(input string, opts ...CallOptionFun
 	}
 
 	args := baml.BamlFunctionArguments{
-		Kwargs: map[string]any{"input": input, "stream": true},
+		Kwargs: map[string]any{"input": input, "currentDate": currentDate, "currentTime": currentTime, "stream": true},
 		Env:    getEnvVars(callOpts.env),
 	}
 
@@ -63,9 +63,9 @@ func (*build_request_stream) CreateTodoItems(input string, opts ...CallOptionFun
 
 	encoded, err := args.Encode()
 	if err != nil {
-		wrapped_err := fmt.Errorf("BAML INTERNAL ERROR: CreateTodoItems: %w", err)
+		wrapped_err := fmt.Errorf("BAML INTERNAL ERROR: ProcessUserInput: %w", err)
 		panic(wrapped_err)
 	}
 
-	return bamlRuntime.BuildRequest(context.Background(), "CreateTodoItems", encoded)
+	return bamlRuntime.BuildRequest(context.Background(), "ProcessUserInput", encoded)
 }

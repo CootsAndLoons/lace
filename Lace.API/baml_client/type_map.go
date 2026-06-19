@@ -20,8 +20,15 @@ import (
 )
 
 var typeMap = map[string]reflect.Type{
-	"TYPES.TodoItem":        reflect.TypeOf(types.TodoItem{}),
-	"STREAM_TYPES.TodoItem": reflect.TypeOf(stream_types.TodoItem{}),
+	"TYPES.CollectionEntry":          reflect.TypeOf(types.CollectionEntry{}),
+	"STREAM_TYPES.CollectionEntry":   reflect.TypeOf(stream_types.CollectionEntry{}),
+	"TYPES.CollectionRequest":        reflect.TypeOf(types.CollectionRequest{}),
+	"STREAM_TYPES.CollectionRequest": reflect.TypeOf(stream_types.CollectionRequest{}),
+	"TYPES.Task":                     reflect.TypeOf(types.Task{}),
+	"STREAM_TYPES.Task":              reflect.TypeOf(stream_types.Task{}),
+	"TYPES.UserRequest":              reflect.TypeOf(types.UserRequest{}),
+	"STREAM_TYPES.UserRequest":       reflect.TypeOf(stream_types.UserRequest{}),
 
-	"TYPES.Status": reflect.TypeOf(types.Status("")),
+	"TYPES.TaskType":   reflect.TypeOf(types.TaskType("")),
+	"TYPES.UserIntent": reflect.TypeOf(types.UserIntent("")),
 }

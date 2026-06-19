@@ -43,8 +43,8 @@ func (s *StreamValue[TStream, TFinal]) Stream() *TStream {
 	return s.as_stream
 }
 
-// / Streaming version of CreateTodoItems
-func (*stream) CreateTodoItems(ctx context.Context, input string, opts ...CallOptionFunc) (<-chan StreamValue[[]stream_types.TodoItem, []types.TodoItem], error) {
+// / Streaming version of ProcessUserInput
+func (*stream) ProcessUserInput(ctx context.Context, input string, currentDate string, currentTime string, opts ...CallOptionFunc) (<-chan StreamValue[stream_types.UserRequest, types.UserRequest], error) {
 
 	var callOpts callOption
 	for _, opt := range opts {
@@ -52,7 +52,7 @@ func (*stream) CreateTodoItems(ctx context.Context, input string, opts ...CallOp
 	}
 
 	args := baml.BamlFunctionArguments{
-		Kwargs: map[string]any{"input": input},
+		Kwargs: map[string]any{"input": input, "currentDate": currentDate, "currentTime": currentTime},
 		Env:    getEnvVars(callOpts.env),
 	}
 
@@ -76,20 +76,20 @@ func (*stream) CreateTodoItems(ctx context.Context, input string, opts ...CallOp
 	if err != nil {
 		// This should never happen. if it does, please file an issue at https://github.com/boundaryml/baml/issues
 		// and include the type of the args you're passing in.
-		wrapped_err := fmt.Errorf("BAML INTERNAL ERROR: CreateTodoItems: %w", err)
+		wrapped_err := fmt.Errorf("BAML INTERNAL ERROR: ProcessUserInput: %w", err)
 		panic(wrapped_err)
 	}
 
-	internal_channel, err := bamlRuntime.CallFunctionStream(ctx, "CreateTodoItems", encoded, callOpts.onTick)
+	internal_channel, err := bamlRuntime.CallFunctionStream(ctx, "ProcessUserInput", encoded, callOpts.onTick)
 	if err != nil {
 		return nil, err
 	}
 
-	channel := make(chan StreamValue[[]stream_types.TodoItem, []types.TodoItem])
+	channel := make(chan StreamValue[stream_types.UserRequest, types.UserRequest])
 	go func() {
 		for result := range internal_channel {
 			if result.Error != nil {
-				channel <- StreamValue[[]stream_types.TodoItem, []types.TodoItem]{
+				channel <- StreamValue[stream_types.UserRequest, types.UserRequest]{
 					IsError: true,
 					Error:   result.Error,
 				}
@@ -97,14 +97,14 @@ func (*stream) CreateTodoItems(ctx context.Context, input string, opts ...CallOp
 				return
 			}
 			if result.HasData {
-				data := (result.Data).([]types.TodoItem)
-				channel <- StreamValue[[]stream_types.TodoItem, []types.TodoItem]{
+				data := (result.Data).(types.UserRequest)
+				channel <- StreamValue[stream_types.UserRequest, types.UserRequest]{
 					IsFinal:  true,
 					as_final: &data,
 				}
 			} else {
-				data := (result.StreamData).([]stream_types.TodoItem)
-				channel <- StreamValue[[]stream_types.TodoItem, []types.TodoItem]{
+				data := (result.StreamData).(stream_types.UserRequest)
+				channel <- StreamValue[stream_types.UserRequest, types.UserRequest]{
 					IsFinal:   false,
 					as_stream: &data,
 				}

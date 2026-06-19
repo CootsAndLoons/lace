@@ -22,7 +22,7 @@ import (
 	baml "github.com/boundaryml/baml/engine/language_client_go/pkg"
 )
 
-func CreateTodoItems(ctx context.Context, input string, opts ...CallOptionFunc) ([]types.TodoItem, error) {
+func ProcessUserInput(ctx context.Context, input string, currentDate string, currentTime string, opts ...CallOptionFunc) (types.UserRequest, error) {
 
 	var callOpts callOption
 	for _, opt := range opts {
@@ -38,7 +38,7 @@ func CreateTodoItems(ctx context.Context, input string, opts ...CallOptionFunc) 
 	}
 
 	args := baml.BamlFunctionArguments{
-		Kwargs: map[string]any{"input": input},
+		Kwargs: map[string]any{"input": input, "currentDate": currentDate, "currentTime": currentTime},
 		Env:    getEnvVars(callOpts.env),
 	}
 
@@ -64,34 +64,34 @@ func CreateTodoItems(ctx context.Context, input string, opts ...CallOptionFunc) 
 	}
 
 	if callOpts.onTick == nil {
-		result, err := bamlRuntime.CallFunction(ctx, "CreateTodoItems", encoded, callOpts.onTick)
+		result, err := bamlRuntime.CallFunction(ctx, "ProcessUserInput", encoded, callOpts.onTick)
 		if err != nil {
-			return nil, err
+			return types.UserRequest{}, err
 		}
 
 		if result.Error != nil {
-			return nil, result.Error
+			return types.UserRequest{}, result.Error
 		}
 
-		casted := (result.Data).([]types.TodoItem)
+		casted := (result.Data).(types.UserRequest)
 
 		return casted, nil
 	} else {
-		channel, err := bamlRuntime.CallFunctionStream(ctx, "CreateTodoItems", encoded, callOpts.onTick)
+		channel, err := bamlRuntime.CallFunctionStream(ctx, "ProcessUserInput", encoded, callOpts.onTick)
 		if err != nil {
-			return nil, err
+			return types.UserRequest{}, err
 		}
 
 		for result := range channel {
 			if result.Error != nil {
-				return nil, result.Error
+				return types.UserRequest{}, result.Error
 			}
 
 			if result.HasData {
-				return result.Data.([]types.TodoItem), nil
+				return result.Data.(types.UserRequest), nil
 			}
 		}
 
-		return nil, fmt.Errorf("No data returned from stream")
+		return types.UserRequest{}, fmt.Errorf("No data returned from stream")
 	}
 }

@@ -15,11 +15,11 @@ package type_builder
 
 import baml "github.com/boundaryml/baml/engine/language_client_go/pkg"
 
-type TodoItemClassView struct {
+type CollectionEntryClassView struct {
 	inner baml.ClassBuilder
 }
 
-func (t *TodoItemClassView) ListProperties() ([]ClassPropertyView, error) {
+func (t *CollectionEntryClassView) ListProperties() ([]ClassPropertyView, error) {
 	result, err := t.inner.ListProperties()
 	if err != nil {
 		return nil, err
@@ -31,30 +31,162 @@ func (t *TodoItemClassView) ListProperties() ([]ClassPropertyView, error) {
 	return builders, nil
 }
 
-func (t *TodoItemClassView) PropertyTitle() (ClassPropertyView, error) {
-	return t.inner.Property("Title")
+func (t *CollectionEntryClassView) PropertyTitle() (ClassPropertyView, error) {
+	return t.inner.Property("title")
 }
 
-func (t *TodoItemClassView) PropertyDescription() (ClassPropertyView, error) {
-	return t.inner.Property("Description")
+func (t *CollectionEntryClassView) PropertyDescription() (ClassPropertyView, error) {
+	return t.inner.Property("description")
 }
 
-func (t *TodoItemClassView) PropertyDueDate() (ClassPropertyView, error) {
-	return t.inner.Property("DueDate")
+func (t *CollectionEntryClassView) PropertyDurationMinutes() (ClassPropertyView, error) {
+	return t.inner.Property("durationMinutes")
 }
 
-func (t *TodoItemClassView) PropertyStatus() (ClassPropertyView, error) {
-	return t.inner.Property("Status")
-}
-
-func (t *TypeBuilder) TodoItem() (*TodoItemClassView, error) {
-	bld, err := t.inner.Class("TodoItem")
+func (t *TypeBuilder) CollectionEntry() (*CollectionEntryClassView, error) {
+	bld, err := t.inner.Class("CollectionEntry")
 	if err != nil {
 		return nil, err
 	}
-	return &TodoItemClassView{inner: bld}, nil
+	return &CollectionEntryClassView{inner: bld}, nil
 }
 
-func (t *TodoItemClassView) Type() (baml.Type, error) {
+func (t *CollectionEntryClassView) Type() (baml.Type, error) {
+	return t.inner.Type()
+}
+
+type CollectionRequestClassView struct {
+	inner baml.ClassBuilder
+}
+
+func (t *CollectionRequestClassView) ListProperties() ([]ClassPropertyView, error) {
+	result, err := t.inner.ListProperties()
+	if err != nil {
+		return nil, err
+	}
+	builders := make([]ClassPropertyView, len(result))
+	for i, p := range result {
+		builders[i] = p
+	}
+	return builders, nil
+}
+
+func (t *CollectionRequestClassView) PropertyName() (ClassPropertyView, error) {
+	return t.inner.Property("name")
+}
+
+func (t *CollectionRequestClassView) PropertyItems() (ClassPropertyView, error) {
+	return t.inner.Property("items")
+}
+
+func (t *CollectionRequestClassView) PropertyApplyDate() (ClassPropertyView, error) {
+	return t.inner.Property("applyDate")
+}
+
+func (t *CollectionRequestClassView) PropertyApplyStartTime() (ClassPropertyView, error) {
+	return t.inner.Property("applyStartTime")
+}
+
+func (t *TypeBuilder) CollectionRequest() (*CollectionRequestClassView, error) {
+	bld, err := t.inner.Class("CollectionRequest")
+	if err != nil {
+		return nil, err
+	}
+	return &CollectionRequestClassView{inner: bld}, nil
+}
+
+func (t *CollectionRequestClassView) Type() (baml.Type, error) {
+	return t.inner.Type()
+}
+
+type TaskClassView struct {
+	inner baml.ClassBuilder
+}
+
+func (t *TaskClassView) ListProperties() ([]ClassPropertyView, error) {
+	result, err := t.inner.ListProperties()
+	if err != nil {
+		return nil, err
+	}
+	builders := make([]ClassPropertyView, len(result))
+	for i, p := range result {
+		builders[i] = p
+	}
+	return builders, nil
+}
+
+func (t *TaskClassView) PropertyTitle() (ClassPropertyView, error) {
+	return t.inner.Property("title")
+}
+
+func (t *TaskClassView) PropertyDescription() (ClassPropertyView, error) {
+	return t.inner.Property("description")
+}
+
+func (t *TaskClassView) PropertyType() (ClassPropertyView, error) {
+	return t.inner.Property("type")
+}
+
+func (t *TaskClassView) PropertyDate() (ClassPropertyView, error) {
+	return t.inner.Property("date")
+}
+
+func (t *TaskClassView) PropertyStartTime() (ClassPropertyView, error) {
+	return t.inner.Property("startTime")
+}
+
+func (t *TaskClassView) PropertyEndTime() (ClassPropertyView, error) {
+	return t.inner.Property("endTime")
+}
+
+func (t *TypeBuilder) Task() (*TaskClassView, error) {
+	bld, err := t.inner.Class("Task")
+	if err != nil {
+		return nil, err
+	}
+	return &TaskClassView{inner: bld}, nil
+}
+
+func (t *TaskClassView) Type() (baml.Type, error) {
+	return t.inner.Type()
+}
+
+type UserRequestClassView struct {
+	inner baml.ClassBuilder
+}
+
+func (t *UserRequestClassView) ListProperties() ([]ClassPropertyView, error) {
+	result, err := t.inner.ListProperties()
+	if err != nil {
+		return nil, err
+	}
+	builders := make([]ClassPropertyView, len(result))
+	for i, p := range result {
+		builders[i] = p
+	}
+	return builders, nil
+}
+
+func (t *UserRequestClassView) PropertyIntent() (ClassPropertyView, error) {
+	return t.inner.Property("intent")
+}
+
+func (t *UserRequestClassView) PropertyTasks() (ClassPropertyView, error) {
+	return t.inner.Property("tasks")
+}
+
+func (t *UserRequestClassView) PropertyCollection() (ClassPropertyView, error) {
+	return t.inner.Property("collection")
+}
+
+func (t *TypeBuilder) UserRequest() (*UserRequestClassView, error) {
+	bld, err := t.inner.Class("UserRequest")
+	if err != nil {
+		return nil, err
+	}
+	return &UserRequestClassView{inner: bld}, nil
+}
+
+func (t *UserRequestClassView) Type() (baml.Type, error) {
 	return t.inner.Type()
 }

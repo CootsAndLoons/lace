@@ -17,9 +17,9 @@ public class TodoListService
         _todoItemRepository = todoItemRepository;
     }
 
-    public async Task Insert(TodoList todoList)
+    public async Task<int> Insert(TodoList todoList)
     {
-        await _todoListRepository.Insert(todoList);
+        return await _todoListRepository.Insert(todoList);
     }
 
     public async Task<IEnumerable<TodoList>> GetLists(int UserId)

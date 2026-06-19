@@ -1,5 +1,6 @@
 using System.Security.Claims;
 using Lace.BLL;
+using Lace.Domain.Api;
 using Lace.Domain.Todo;
 using Lace.Domain.Users;
 using Microsoft.AspNetCore.Authentication;
@@ -157,6 +158,70 @@ namespace Lace.Pages
 
             await _todoListService.ApplyCollectionToDate(listId, parsedDate, parsedStartTime, UserId);
             return new OkResult();
+        }
+
+        public async Task<IActionResult> OnPostProcessApiResponse([FromBody] ApiResponseDTO response)
+        {
+            switch (response.Intent)
+            {
+                case UserIntent.CreateTasks:
+                    if (response.Tasks == null) return new BadRequestResult();
+                    foreach (var task in response.Tasks)
+                    {
+                        var todoItem = new TodoItem
+                        {
+                            Title = task.Title,
+                            Description = task.Description,
+                            DueDate = task.Date != null ? DateOnly.Parse(task.Date) : null,
+                            StartTime = task.StartTime != null ? TimeOnly.Parse(task.StartTime) : null,
+                            DueTime = task.EndTime != null ? TimeOnly.Parse(task.EndTime) : null,
+                        };
+                        await _todoItemServices.Insert(todoItem, UserId);
+                    }
+                    break;
+
+                case UserIntent.CreateCollection:
+                    if (response.Collection == null) return new BadRequestResult();
+                    await CreateCollectionFromApi(response.Collection);
+                    break;
+
+                case UserIntent.CreateAndApplyCollection:
+                    if (response.Collection == null) return new BadRequestResult();
+                    int listId = await CreateCollectionFromApi(response.Collection);
+                    if (response.Collection.ApplyDate != null)
+                    {
+                        var applyDate = DateOnly.Parse(response.Collection.ApplyDate);
+                        TimeOnly? applyStart = response.Collection.ApplyStartTime != null
+                            ? TimeOnly.Parse(response.Collection.ApplyStartTime)
+                            : null;
+                        await _todoListService.ApplyCollectionToDate(listId, applyDate, applyStart, UserId);
+                    }
+                    break;
+            }
+
+            return new JsonResult(new { intent = response.Intent.ToString() });
+        }
+
+        private async Task<int> CreateCollectionFromApi(ApiCollectionDTO collection)
+        {
+            var todoList = new TodoList { Name = collection.Name, UserId = UserId };
+            int listId = await _todoListService.Insert(todoList);
+
+            foreach (var entry in collection.Items)
+            {
+                var item = new CollectionItem
+                {
+                    Title = entry.Title,
+                    Description = entry.Description,
+                    Duration = entry.DurationMinutes.HasValue
+                        ? TimeSpan.FromMinutes(entry.DurationMinutes.Value)
+                        : null,
+                    TodoListId = listId,
+                };
+                await _todoListService.AddCollectionItem(item);
+            }
+
+            return listId;
         }
     }
 }

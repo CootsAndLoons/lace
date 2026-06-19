@@ -21,25 +21,23 @@ import (
 	"github.com/boundaryml/baml/engine/language_client_go/pkg/cffi"
 )
 
-type Status string
+type TaskType string
 
 const (
-	StatusPending    Status = "Pending"
-	StatusInProgress Status = "InProgress"
-	StatusComplete   Status = "Complete"
+	TaskTypeSimple    TaskType = "Simple"
+	TaskTypeScheduled TaskType = "Scheduled"
 )
 
-// Values returns all allowed values for the Status type.
-func (Status) Values() []Status {
-	return []Status{
-		StatusPending,
-		StatusInProgress,
-		StatusComplete,
+// Values returns all allowed values for the TaskType type.
+func (TaskType) Values() []TaskType {
+	return []TaskType{
+		TaskTypeSimple,
+		TaskTypeScheduled,
 	}
 }
 
-// IsValid checks whether the given Status value is valid.
-func (e Status) IsValid() bool {
+// IsValid checks whether the given TaskType value is valid.
+func (e TaskType) IsValid() bool {
 
 	for _, v := range e.Values() {
 		if e == v {
@@ -50,40 +48,107 @@ func (e Status) IsValid() bool {
 
 }
 
-// MarshalJSON customizes JSON marshaling for Status.
-func (e Status) MarshalJSON() ([]byte, error) {
+// MarshalJSON customizes JSON marshaling for TaskType.
+func (e TaskType) MarshalJSON() ([]byte, error) {
 	if !e.IsValid() {
-		return nil, fmt.Errorf("invalid Status: %q", e)
+		return nil, fmt.Errorf("invalid TaskType: %q", e)
 	}
 	return json.Marshal(string(e))
 }
 
-// UnmarshalJSON customizes JSON unmarshaling for Status.
-func (e *Status) UnmarshalJSON(data []byte) error {
+// UnmarshalJSON customizes JSON unmarshaling for TaskType.
+func (e *TaskType) UnmarshalJSON(data []byte) error {
 	var s string
 	if err := json.Unmarshal(data, &s); err != nil {
 		return err
 	}
-	*e = Status(s)
+	*e = TaskType(s)
 	if !e.IsValid() {
-		return fmt.Errorf("invalid Status: %q", s)
+		return fmt.Errorf("invalid TaskType: %q", s)
 	}
 	return nil
 }
 
-func (e *Status) Decode(holder *cffi.CFFIValueEnum, typeMap baml.TypeMap) {
+func (e *TaskType) Decode(holder *cffi.CFFIValueEnum, typeMap baml.TypeMap) {
 	name := holder.Name
-	if name.Name != "Status" && name.Namespace != cffi.CFFITypeNamespace_TYPES {
-		panic(fmt.Sprintf("expected types.Status, got %s.%s", string(name.Namespace.String()), string(name.Name)))
+	if name.Name != "TaskType" && name.Namespace != cffi.CFFITypeNamespace_TYPES {
+		panic(fmt.Sprintf("expected types.TaskType, got %s.%s", string(name.Namespace.String()), string(name.Name)))
 	}
 	value := holder.Value
-	*e = Status(value)
+	*e = TaskType(value)
 }
 
-func (e Status) Encode() (*cffi.HostValue, error) {
-	return baml.EncodeEnum("Status", string(e), false)
+func (e TaskType) Encode() (*cffi.HostValue, error) {
+	return baml.EncodeEnum("TaskType", string(e), false)
 }
 
-func (e Status) BamlTypeName() string {
-	return "Status"
+func (e TaskType) BamlTypeName() string {
+	return "TaskType"
+}
+
+type UserIntent string
+
+const (
+	UserIntentCreateTasks              UserIntent = "CreateTasks"
+	UserIntentCreateCollection         UserIntent = "CreateCollection"
+	UserIntentCreateAndApplyCollection UserIntent = "CreateAndApplyCollection"
+)
+
+// Values returns all allowed values for the UserIntent type.
+func (UserIntent) Values() []UserIntent {
+	return []UserIntent{
+		UserIntentCreateTasks,
+		UserIntentCreateCollection,
+		UserIntentCreateAndApplyCollection,
+	}
+}
+
+// IsValid checks whether the given UserIntent value is valid.
+func (e UserIntent) IsValid() bool {
+
+	for _, v := range e.Values() {
+		if e == v {
+			return true
+		}
+	}
+	return false
+
+}
+
+// MarshalJSON customizes JSON marshaling for UserIntent.
+func (e UserIntent) MarshalJSON() ([]byte, error) {
+	if !e.IsValid() {
+		return nil, fmt.Errorf("invalid UserIntent: %q", e)
+	}
+	return json.Marshal(string(e))
+}
+
+// UnmarshalJSON customizes JSON unmarshaling for UserIntent.
+func (e *UserIntent) UnmarshalJSON(data []byte) error {
+	var s string
+	if err := json.Unmarshal(data, &s); err != nil {
+		return err
+	}
+	*e = UserIntent(s)
+	if !e.IsValid() {
+		return fmt.Errorf("invalid UserIntent: %q", s)
+	}
+	return nil
+}
+
+func (e *UserIntent) Decode(holder *cffi.CFFIValueEnum, typeMap baml.TypeMap) {
+	name := holder.Name
+	if name.Name != "UserIntent" && name.Namespace != cffi.CFFITypeNamespace_TYPES {
+		panic(fmt.Sprintf("expected types.UserIntent, got %s.%s", string(name.Namespace.String()), string(name.Name)))
+	}
+	value := holder.Value
+	*e = UserIntent(value)
+}
+
+func (e UserIntent) Encode() (*cffi.HostValue, error) {
+	return baml.EncodeEnum("UserIntent", string(e), false)
+}
+
+func (e UserIntent) BamlTypeName() string {
+	return "UserIntent"
 }

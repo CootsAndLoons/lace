@@ -26,8 +26,8 @@ type parse struct{}
 
 var Parse = &parse{}
 
-// / Parse version of CreateTodoItems (Takes in string and returns []types.TodoItem)
-func (*parse) CreateTodoItems(text string, opts ...CallOptionFunc) ([]types.TodoItem, error) {
+// / Parse version of ProcessUserInput (Takes in string and returns types.UserRequest)
+func (*parse) ProcessUserInput(text string, opts ...CallOptionFunc) (types.UserRequest, error) {
 
 	var callOpts callOption
 	for _, opt := range opts {
@@ -59,16 +59,16 @@ func (*parse) CreateTodoItems(text string, opts ...CallOptionFunc) ([]types.Todo
 	if err != nil {
 		// This should never happen. if it does, please file an issue at https://github.com/boundaryml/baml/issues
 		// and include the type of the args you're passing in.
-		wrapped_err := fmt.Errorf("BAML INTERNAL ERROR: CreateTodoItems: %w", err)
+		wrapped_err := fmt.Errorf("BAML INTERNAL ERROR: ProcessUserInput: %w", err)
 		panic(wrapped_err)
 	}
 
-	result, err := bamlRuntime.CallFunctionParse(context.Background(), "CreateTodoItems", encoded)
+	result, err := bamlRuntime.CallFunctionParse(context.Background(), "ProcessUserInput", encoded)
 	if err != nil {
-		return nil, err
+		return types.UserRequest{}, err
 	}
 
-	casted := (result).([]types.TodoItem)
+	casted := (result).(types.UserRequest)
 
 	return casted, nil
 }

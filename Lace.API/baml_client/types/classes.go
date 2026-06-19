@@ -20,20 +20,19 @@ import (
 	"github.com/boundaryml/baml/engine/language_client_go/pkg/cffi"
 )
 
-type TodoItem struct {
-	Title       string `json:"Title"`
-	Description string `json:"Description"`
-	DueDate     string `json:"DueDate"`
-	Status      Status `json:"Status"`
+type CollectionEntry struct {
+	Title           string  `json:"title"`
+	Description     *string `json:"description"`
+	DurationMinutes *int64  `json:"durationMinutes"`
 }
 
-func (c *TodoItem) Decode(holder *cffi.CFFIValueClass, typeMap baml.TypeMap) {
+func (c *CollectionEntry) Decode(holder *cffi.CFFIValueClass, typeMap baml.TypeMap) {
 	typeName := holder.Name
 	if typeName.Namespace != cffi.CFFITypeNamespace_TYPES {
 		panic(fmt.Sprintf("expected cffi.CFFITypeNamespace_TYPES, got %s", string(typeName.Namespace.String())))
 	}
-	if typeName.Name != "TodoItem" {
-		panic(fmt.Sprintf("expected TodoItem, got %s", typeName.Name))
+	if typeName.Name != "CollectionEntry" {
+		panic(fmt.Sprintf("expected CollectionEntry, got %s", typeName.Name))
 	}
 
 	for _, field := range holder.Fields {
@@ -41,41 +40,222 @@ func (c *TodoItem) Decode(holder *cffi.CFFIValueClass, typeMap baml.TypeMap) {
 		valueHolder := field.Value
 		switch key {
 
-		case "Title":
+		case "title":
 			c.Title = baml.Decode(valueHolder).Interface().(string)
 
-		case "Description":
-			c.Description = baml.Decode(valueHolder).Interface().(string)
+		case "description":
+			c.Description = baml.Decode(valueHolder).Interface().(*string)
 
-		case "DueDate":
-			c.DueDate = baml.Decode(valueHolder).Interface().(string)
-
-		case "Status":
-			c.Status = baml.Decode(valueHolder).Interface().(Status)
+		case "durationMinutes":
+			c.DurationMinutes = baml.Decode(valueHolder).Interface().(*int64)
 
 		default:
 
-			panic(fmt.Sprintf("unexpected field: %s in class TodoItem", key))
+			panic(fmt.Sprintf("unexpected field: %s in class CollectionEntry", key))
 
 		}
 	}
 
 }
 
-func (c TodoItem) Encode() (*cffi.HostValue, error) {
+func (c CollectionEntry) Encode() (*cffi.HostValue, error) {
 	fields := map[string]any{}
 
-	fields["Title"] = c.Title
+	fields["title"] = c.Title
 
-	fields["Description"] = c.Description
+	fields["description"] = c.Description
 
-	fields["DueDate"] = c.DueDate
+	fields["durationMinutes"] = c.DurationMinutes
 
-	fields["Status"] = c.Status
-
-	return baml.EncodeClass("TodoItem", fields, nil)
+	return baml.EncodeClass("CollectionEntry", fields, nil)
 }
 
-func (c TodoItem) BamlTypeName() string {
-	return "TodoItem"
+func (c CollectionEntry) BamlTypeName() string {
+	return "CollectionEntry"
+}
+
+type CollectionRequest struct {
+	Name           string            `json:"name"`
+	Items          []CollectionEntry `json:"items"`
+	ApplyDate      *string           `json:"applyDate"`
+	ApplyStartTime *string           `json:"applyStartTime"`
+}
+
+func (c *CollectionRequest) Decode(holder *cffi.CFFIValueClass, typeMap baml.TypeMap) {
+	typeName := holder.Name
+	if typeName.Namespace != cffi.CFFITypeNamespace_TYPES {
+		panic(fmt.Sprintf("expected cffi.CFFITypeNamespace_TYPES, got %s", string(typeName.Namespace.String())))
+	}
+	if typeName.Name != "CollectionRequest" {
+		panic(fmt.Sprintf("expected CollectionRequest, got %s", typeName.Name))
+	}
+
+	for _, field := range holder.Fields {
+		key := field.Key
+		valueHolder := field.Value
+		switch key {
+
+		case "name":
+			c.Name = baml.Decode(valueHolder).Interface().(string)
+
+		case "items":
+			c.Items = baml.Decode(valueHolder).Interface().([]CollectionEntry)
+
+		case "applyDate":
+			c.ApplyDate = baml.Decode(valueHolder).Interface().(*string)
+
+		case "applyStartTime":
+			c.ApplyStartTime = baml.Decode(valueHolder).Interface().(*string)
+
+		default:
+
+			panic(fmt.Sprintf("unexpected field: %s in class CollectionRequest", key))
+
+		}
+	}
+
+}
+
+func (c CollectionRequest) Encode() (*cffi.HostValue, error) {
+	fields := map[string]any{}
+
+	fields["name"] = c.Name
+
+	fields["items"] = c.Items
+
+	fields["applyDate"] = c.ApplyDate
+
+	fields["applyStartTime"] = c.ApplyStartTime
+
+	return baml.EncodeClass("CollectionRequest", fields, nil)
+}
+
+func (c CollectionRequest) BamlTypeName() string {
+	return "CollectionRequest"
+}
+
+type Task struct {
+	Title       string   `json:"title"`
+	Description *string  `json:"description"`
+	Type        TaskType `json:"type"`
+	Date        *string  `json:"date"`
+	StartTime   *string  `json:"startTime"`
+	EndTime     *string  `json:"endTime"`
+}
+
+func (c *Task) Decode(holder *cffi.CFFIValueClass, typeMap baml.TypeMap) {
+	typeName := holder.Name
+	if typeName.Namespace != cffi.CFFITypeNamespace_TYPES {
+		panic(fmt.Sprintf("expected cffi.CFFITypeNamespace_TYPES, got %s", string(typeName.Namespace.String())))
+	}
+	if typeName.Name != "Task" {
+		panic(fmt.Sprintf("expected Task, got %s", typeName.Name))
+	}
+
+	for _, field := range holder.Fields {
+		key := field.Key
+		valueHolder := field.Value
+		switch key {
+
+		case "title":
+			c.Title = baml.Decode(valueHolder).Interface().(string)
+
+		case "description":
+			c.Description = baml.Decode(valueHolder).Interface().(*string)
+
+		case "type":
+			c.Type = baml.Decode(valueHolder).Interface().(TaskType)
+
+		case "date":
+			c.Date = baml.Decode(valueHolder).Interface().(*string)
+
+		case "startTime":
+			c.StartTime = baml.Decode(valueHolder).Interface().(*string)
+
+		case "endTime":
+			c.EndTime = baml.Decode(valueHolder).Interface().(*string)
+
+		default:
+
+			panic(fmt.Sprintf("unexpected field: %s in class Task", key))
+
+		}
+	}
+
+}
+
+func (c Task) Encode() (*cffi.HostValue, error) {
+	fields := map[string]any{}
+
+	fields["title"] = c.Title
+
+	fields["description"] = c.Description
+
+	fields["type"] = c.Type
+
+	fields["date"] = c.Date
+
+	fields["startTime"] = c.StartTime
+
+	fields["endTime"] = c.EndTime
+
+	return baml.EncodeClass("Task", fields, nil)
+}
+
+func (c Task) BamlTypeName() string {
+	return "Task"
+}
+
+type UserRequest struct {
+	Intent     UserIntent         `json:"intent"`
+	Tasks      *[]Task            `json:"tasks"`
+	Collection *CollectionRequest `json:"collection"`
+}
+
+func (c *UserRequest) Decode(holder *cffi.CFFIValueClass, typeMap baml.TypeMap) {
+	typeName := holder.Name
+	if typeName.Namespace != cffi.CFFITypeNamespace_TYPES {
+		panic(fmt.Sprintf("expected cffi.CFFITypeNamespace_TYPES, got %s", string(typeName.Namespace.String())))
+	}
+	if typeName.Name != "UserRequest" {
+		panic(fmt.Sprintf("expected UserRequest, got %s", typeName.Name))
+	}
+
+	for _, field := range holder.Fields {
+		key := field.Key
+		valueHolder := field.Value
+		switch key {
+
+		case "intent":
+			c.Intent = baml.Decode(valueHolder).Interface().(UserIntent)
+
+		case "tasks":
+			c.Tasks = baml.Decode(valueHolder).Interface().(*[]Task)
+
+		case "collection":
+			c.Collection = baml.Decode(valueHolder).Interface().(*CollectionRequest)
+
+		default:
+
+			panic(fmt.Sprintf("unexpected field: %s in class UserRequest", key))
+
+		}
+	}
+
+}
+
+func (c UserRequest) Encode() (*cffi.HostValue, error) {
+	fields := map[string]any{}
+
+	fields["intent"] = c.Intent
+
+	fields["tasks"] = c.Tasks
+
+	fields["collection"] = c.Collection
+
+	return baml.EncodeClass("UserRequest", fields, nil)
+}
+
+func (c UserRequest) BamlTypeName() string {
+	return "UserRequest"
 }

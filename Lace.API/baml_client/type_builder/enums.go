@@ -15,11 +15,11 @@ package type_builder
 
 import baml "github.com/boundaryml/baml/engine/language_client_go/pkg"
 
-type StatusEnumView struct {
+type TaskTypeEnumView struct {
 	inner baml.EnumBuilder
 }
 
-func (t *StatusEnumView) ListValues() ([]EnumValueView, error) {
+func (t *TaskTypeEnumView) ListValues() ([]EnumValueView, error) {
 	result, err := t.inner.ListValues()
 	if err != nil {
 		return nil, err
@@ -31,26 +31,62 @@ func (t *StatusEnumView) ListValues() ([]EnumValueView, error) {
 	return builders, nil
 }
 
-func (t *StatusEnumView) ValuePending() (EnumValueView, error) {
-	return t.inner.Value("Pending")
+func (t *TaskTypeEnumView) ValueSimple() (EnumValueView, error) {
+	return t.inner.Value("Simple")
 }
 
-func (t *StatusEnumView) ValueInProgress() (EnumValueView, error) {
-	return t.inner.Value("InProgress")
+func (t *TaskTypeEnumView) ValueScheduled() (EnumValueView, error) {
+	return t.inner.Value("Scheduled")
 }
 
-func (t *StatusEnumView) ValueComplete() (EnumValueView, error) {
-	return t.inner.Value("Complete")
-}
-
-func (t *TypeBuilder) Status() (*StatusEnumView, error) {
-	bld, err := t.inner.Enum("Status")
+func (t *TypeBuilder) TaskType() (*TaskTypeEnumView, error) {
+	bld, err := t.inner.Enum("TaskType")
 	if err != nil {
 		return nil, err
 	}
-	return &StatusEnumView{inner: bld}, nil
+	return &TaskTypeEnumView{inner: bld}, nil
 }
 
-func (t *StatusEnumView) Type() (baml.Type, error) {
+func (t *TaskTypeEnumView) Type() (baml.Type, error) {
+	return t.inner.Type()
+}
+
+type UserIntentEnumView struct {
+	inner baml.EnumBuilder
+}
+
+func (t *UserIntentEnumView) ListValues() ([]EnumValueView, error) {
+	result, err := t.inner.ListValues()
+	if err != nil {
+		return nil, err
+	}
+	builders := make([]EnumValueView, len(result))
+	for i, p := range result {
+		builders[i] = p
+	}
+	return builders, nil
+}
+
+func (t *UserIntentEnumView) ValueCreateTasks() (EnumValueView, error) {
+	return t.inner.Value("CreateTasks")
+}
+
+func (t *UserIntentEnumView) ValueCreateCollection() (EnumValueView, error) {
+	return t.inner.Value("CreateCollection")
+}
+
+func (t *UserIntentEnumView) ValueCreateAndApplyCollection() (EnumValueView, error) {
+	return t.inner.Value("CreateAndApplyCollection")
+}
+
+func (t *TypeBuilder) UserIntent() (*UserIntentEnumView, error) {
+	bld, err := t.inner.Enum("UserIntent")
+	if err != nil {
+		return nil, err
+	}
+	return &UserIntentEnumView{inner: bld}, nil
+}
+
+func (t *UserIntentEnumView) Type() (baml.Type, error) {
 	return t.inner.Type()
 }
