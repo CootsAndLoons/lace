@@ -30,7 +30,7 @@ namespace Lace.Pages
                 return Page();
             }
             await _userService.Insert(UserRegister);
-            return RedirectToPage("/Index");
+            return RedirectToPage("/Login");
         }
 
     }

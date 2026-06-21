@@ -1,8 +1,8 @@
 #overlay {
-  background-color: rgba(0, 0, 0, 0.6);
+  background-color: var(--overlay);
   position: fixed;
   inset: 0;
-  z-index: 9999;
+  z-index: 9998;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -10,7 +10,7 @@
 }
 
 #overlay-box {
-  background-color: #161616;
+  background-color: var(--bg);
   width: 60%;
   height: 60%;
   display: flex;
@@ -21,25 +21,25 @@
   flex-direction: column;
   width: 100px;
   flex-shrink: 0;
-  background-color: #1a1a1a;
+  background-color: var(--bg-raised);
 }
 
 .overlay-sidebar > button {
   border: none;
   height: 100px;
-  background-color: #1a1a1a;
-  color: #fff;
+  background-color: var(--bg-raised);
+  color: var(--text);
 }
 
 .overlay-sidebar > button.selected {
-  background-color: #2a2a2a;
-  color: #000;
+  background-color: var(--bg-surface);
+  color: var(--text-inv);
 }
 
 .overlay-content {
   height: 100%;
   width: 100%;
-  background-color: #2a2a2a;
+  background-color: var(--bg-surface);
 }
 
 .hidden {
@@ -51,19 +51,19 @@
   flex-direction: column;
   gap: 10px;
   padding: 24px;
-  color: #f0f0f0;
+  color: var(--text);
 }
 
 .overlay-content label {
   font-size: 0.85rem;
-  color: rgba(240, 240, 240, 0.6);
+  color: var(--text-muted);
 }
 
 .overlay-content input,
 .overlay-content select {
-  background-color: #1a1a1a;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #f0f0f0;
+  background-color: var(--bg-raised);
+  border: 1px solid var(--border);
+  color: var(--text);
   padding: 8px 10px;
   font-size: 0.9rem;
   outline: none;
@@ -71,24 +71,24 @@
 
 .overlay-content input:focus,
 .overlay-content select:focus {
-  border-color: rgba(255, 255, 255, 0.3);
+  border-color: var(--border-focus);
 }
 
 .overlay-content input[readonly] {
-  color: rgba(240, 240, 240, 0.4);
+  color: var(--text-faint);
   cursor: not-allowed;
 }
 
 .overlay-btn {
-  background-color: #1a1a1a;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background-color: var(--bg-raised);
+  border: 1px solid var(--border);
   padding: 8px 16px;
   font-size: 0.85rem;
 }
 
 .settings-panel {
   padding: 24px;
-  color: #f0f0f0;
+  color: var(--text);
   height: 100%;
   display: flex;
   flex-direction: column;
@@ -106,7 +106,7 @@
   font-size: 1.1rem;
   font-weight: 600;
   margin-bottom: 20px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid var(--border);
   padding-bottom: 10px;
 }
 
@@ -117,9 +117,9 @@
 }
 
 .settings-btn-danger {
-  background-color: #1a1a1a;
-  border: 1px solid rgba(229, 57, 53, 0.4);
-  color: #e53935;
+  background-color: var(--bg-raised);
+  border: 1px solid var(--danger-muted);
+  color: var(--danger);
   padding: 8px 16px;
   font-size: 0.85rem;
   cursor: pointer;
@@ -127,13 +127,13 @@
 }
 
 .settings-btn-danger:hover {
-  background-color: #e53935;
-  color: #f0f0f0;
+  background-color: var(--danger);
+  color: var(--text);
 }
 
 .voice-input-panel {
   padding: 24px;
-  color: #f0f0f0;
+  color: var(--text);
   height: 100%;
   display: flex;
   flex-direction: column;
@@ -147,14 +147,14 @@
 
 .voice-input-row input {
   flex: 1;
-  background-color: #1a1a1a;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #f0f0f0;
+  background-color: var(--bg-raised);
+  border: 1px solid var(--border);
+  color: var(--text);
   padding: 8px 10px;
   font-size: 0.9rem;
   outline: none;
 }
 
 .voice-input-row input:focus {
-  border-color: rgba(255, 255, 255, 0.3);
+  border-color: var(--border-focus);
 }

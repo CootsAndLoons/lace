@@ -40,7 +40,6 @@ namespace Lace.Pages
             var claimsidentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
             await HttpContext.SignInAsync(new ClaimsPrincipal(claimsidentity));
 
-            TempData["ToastMessage"] = "Logged in";
             return RedirectToPage("/App");
         }
     }

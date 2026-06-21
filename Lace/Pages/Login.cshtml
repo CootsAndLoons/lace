@@ -1,21 +1,25 @@
-﻿@page
+@page
 @model Lace.Pages.LoginModel
 @{
 }
 
-@if (TempData["ToastMessage"] != null)
-{
-    <partial name="Shared/_Toast" />
-}
-
-<form method="POST">
-    <div class="mb-3">
-        <label asp-for="UserLogin.Email">Email address</label>
+<div class="auth-page">
+    <h1 class="auth-title">LACE</h1>
+    <form method="POST" class="auth-form">
+        <label asp-for="UserLogin.Email">Email</label>
         <input type="email" asp-for="UserLogin.Email" />
-    </div>
-    <div class="mb-3">
         <label asp-for="UserLogin.Password">Password</label>
         <input type="password" asp-for="UserLogin.Password" />
-    </div>
-    <button type="submit" class="btn btn-primary">Submit</button>
-</form>
+        <button type="submit">Log in</button>
+    </form>
+    <p class="auth-link">Don't have an account? <a href="/Register">Register</a></p>
+</div>
+
+@if (TempData["ToastMessage"] != null)
+{
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            showToastMessage("@TempData["ToastMessage"]");
+        });
+    </script>
+}

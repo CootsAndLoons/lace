@@ -1,3 +1,11 @@
+@font-face {
+  font-family: 'OffBit';
+  src: url('/font/OffBitTrial-101.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
 *,
 *::before,
 *::after {
@@ -6,8 +14,34 @@
   padding: 0;
 }
 
+:root {
+  --bg: #161616;
+  --bg-raised: #1a1a1a;
+  --bg-surface: #2a2a2a;
+  --text: #f0f0f0;
+  --text-muted: rgba(240, 240, 240, 0.6);
+  --text-faint: rgba(240, 240, 240, 0.4);
+  --text-inv: #000;
+  --border: rgba(255, 255, 255, 0.1);
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-focus: rgba(255, 255, 255, 0.3);
+  --hover: rgba(255, 255, 255, 0.08);
+  --active: rgba(255, 255, 255, 0.12);
+  --danger: #e53935;
+  --danger-muted: rgba(229, 57, 53, 0.4);
+  --overlay: rgba(0, 0, 0, 0.6);
+
+  --fc-border-color: var(--border-subtle);
+  --fc-page-bg-color: var(--bg);
+  --fc-neutral-bg-color: var(--bg);
+  --fc-today-bg-color: transparent;
+  --fc-now-indicator-color: var(--text);
+}
+
 html {
   font-size: 14px;
+  position: relative;
+  min-height: 100%;
 }
 
 @media (min-width: 768px) {
@@ -16,24 +50,79 @@ html {
   }
 }
 
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+p {
+  margin: 0;
 }
 
-html {
-  position: relative;
-  min-height: 100%;
+.auth-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  background-color: var(--bg);
 }
 
-body {
-  margin-bottom: 60px;
+.auth-title {
+  font-family: 'OffBit', monospace;
+  font-size: 3rem;
+  color: var(--text);
+  margin-bottom: 32px;
+  letter-spacing: 0.2em;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 300px;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+.auth-form label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.auth-form input {
+  background-color: var(--bg-raised);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 10px 12px;
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.auth-form input:focus {
+  border-color: var(--border-focus);
+}
+
+.auth-form button {
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 10px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.3s, color 0.3s;
+  margin-top: 4px;
+}
+
+.auth-form button:hover {
+  background-color: var(--text);
+  color: var(--bg);
+}
+
+.auth-link {
+  margin-top: 16px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.auth-link a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.auth-link a:hover {
+  text-decoration: underline;
 }

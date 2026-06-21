@@ -24,7 +24,7 @@ namespace Lace
         public async Task<IActionResult> OnPostDelete(int id)
         {
             await _todoItemServices.Delete(id);
-            return RedirectToPage("/Index");
+            return RedirectToPage("/App");
         }
 
         public async Task<IActionResult> OnPostEdit(TodoItem todoItem, int id)

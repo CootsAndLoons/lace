@@ -99,7 +99,7 @@ document.getElementById("voice-input-send").addEventListener("click", async func
   var extracted = await extractResponse.json();
   var token = document.querySelector('input[name="__RequestVerificationToken"]').value;
 
-  var saveResponse = await fetch("/App?handler=ProcessApiResponse", {
+  var saveResponse = await fetch("/?handler=ProcessApiResponse", {
     method: "POST",
     headers: { "Content-Type": "application/json", "RequestVerificationToken": token },
     body: JSON.stringify(extracted),

@@ -95,14 +95,14 @@ namespace Lace.Pages
         public async Task<IActionResult> OnPostSettingsLogout()
         {
             await HttpContext.SignOutAsync();
-            return RedirectToPage("/Index");
+            return RedirectToPage("/Login");
         }
 
         public async Task<IActionResult> OnPostSettingsDelete()
         {
             await _userService.Delete(UserId);
             await HttpContext.SignOutAsync();
-            return RedirectToPage("/Index");
+            return RedirectToPage("/Login");
         }
 
         public async Task<IActionResult> OnPostSettingsUpdate()

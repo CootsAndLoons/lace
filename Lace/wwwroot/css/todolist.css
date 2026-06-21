@@ -2,21 +2,15 @@
   position: relative;
 }
 
-p {
-  margin: 0;
-}
-
 .hover-invert {
-  color: #f0f0f0;
+  color: var(--text);
   cursor: pointer;
-  transition:
-    background-color 0.3s,
-    color 0.3s;
+  transition: background-color 0.3s, color 0.3s;
 }
 
 .hover-invert:hover {
-  background-color: #f0f0f0;
-  color: #161616;
+  background-color: var(--text);
+  color: var(--bg);
 }
 
 .todolist-item {
@@ -24,19 +18,12 @@ p {
   padding: 5px 10px;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-  transition:
-    background-color 0.3s,
-    border-bottom 0.3s,
-    color 0.3s;
+  border-bottom: 1px solid var(--border-subtle);
+  transition: background-color 0.3s, border-bottom 0.3s, color 0.3s;
 }
 
 .todolist-item:hover {
   border-bottom: 1px solid rgba(0, 0, 0, 0.06);
-}
-
-.todolist-item p {
-  margin: 0;
 }
 
 .todolist-status {
@@ -45,35 +32,10 @@ p {
   gap: 8px;
 }
 
-.status-light {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-}
-
-.status-pending {
-  background-color: #e6c33a;
-  animation: pulse 3s ease-in-out infinite;
-}
-
-.status-pastdue {
-  background-color: #e53935;
-  animation: pulse 3s ease-in-out infinite;
-}
-
-.status-completed {
-  background-color: #4caf50;
-}
-
-@keyframes pulse {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.4;
-  }
+.status-indicator {
+  font-family: monospace;
+  font-size: 0.85rem;
+  white-space: nowrap;
 }
 
 .list-button {
@@ -82,8 +44,8 @@ p {
   left: 0;
   right: 0;
   padding: 10px;
-  background-color: #161616;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background-color: var(--bg);
+  border: 1px solid var(--border);
 }
 
 .list-button:active {

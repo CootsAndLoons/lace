@@ -16,7 +16,7 @@ function bindCollectionInputs() {
         formData.append("__RequestVerificationToken", token);
         formData.append("TodoList.TodoListId", input.dataset.listId);
         formData.append("TodoList.Name", input.value);
-        fetch("/App?handler=RenameCollectionList", {
+        fetch("/?handler=RenameCollectionList", {
           method: "POST",
           body: formData,
         });
@@ -38,7 +38,7 @@ function bindCollectionInputs() {
         .getElementById("collection-delete-list-btn")
         .classList.remove("hidden");
 
-      fetch("/App?handler=CollectionListItems&listId=" + input.dataset.listId)
+      fetch("/?handler=CollectionListItems&listId=" + input.dataset.listId)
         .then(function (response) {
           return response.json();
         })
@@ -79,7 +79,7 @@ function deleteSelectedList() {
   formData.append("__RequestVerificationToken", token);
   formData.append("listId", selectedListId);
 
-  fetch("/App?handler=DeleteCollectionList", {
+  fetch("/?handler=DeleteCollectionList", {
     method: "POST",
     body: formData,
   }).then(function (response) {
@@ -97,7 +97,7 @@ function deleteCollectionItem(id) {
   formData.append("__RequestVerificationToken", token);
   formData.append("collectionItemId", id);
 
-  fetch("/App?handler=DeleteCollectionItem", {
+  fetch("/?handler=DeleteCollectionItem", {
     method: "POST",
     body: formData,
   }).then(function (response) {
@@ -163,7 +163,7 @@ function applyCollection() {
     formData.append("startTime", startTime);
   }
 
-  fetch("/App?handler=ApplyCollection", {
+  fetch("/?handler=ApplyCollection", {
     method: "POST",
     body: formData,
   }).then(function (response) {
@@ -182,7 +182,7 @@ document.addEventListener("DOMContentLoaded", function () {
     addListForm.addEventListener("submit", function (e) {
       e.preventDefault();
       var formData = new FormData(this);
-      fetch("/App?handler=CreateCollectionList", {
+      fetch("/?handler=CreateCollectionList", {
         method: "POST",
         body: formData,
       }).then(function (response) {
@@ -201,7 +201,7 @@ document.addEventListener("DOMContentLoaded", function () {
     addCollectionItemForm.addEventListener("submit", function (e) {
       e.preventDefault();
       var formData = new FormData(this);
-      fetch("/App?handler=CreateCollectionItem", {
+      fetch("/?handler=CreateCollectionItem", {
         method: "POST",
         body: formData,
       }).then(function (response) {
@@ -213,6 +213,8 @@ document.addEventListener("DOMContentLoaded", function () {
             )
             .click();
           ShowOverlay("sidebar");
+          ClearSelection();
+          voiceInputWindow.classList.add("hidden");
           collectionsToggle.classList.add("selected");
           collectionsWindow.classList.remove("hidden");
         }
