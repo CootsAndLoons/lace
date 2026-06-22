@@ -31,6 +31,8 @@
   --danger-muted: rgba(229, 57, 53, 0.4);
   --overlay: rgba(0, 0, 0, 0.6);
 
+  --bs-body-font-family: 'B612 Mono', monospace;
+
   --fc-border-color: var(--border-subtle);
   --fc-page-bg-color: var(--bg);
   --fc-neutral-bg-color: var(--bg);
@@ -39,6 +41,7 @@
 }
 
 html {
+  font-family: 'B612 Mono', monospace;
   font-size: 14px;
   position: relative;
   min-height: 100%;

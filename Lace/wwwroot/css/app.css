@@ -136,11 +136,16 @@ body {
 .fc .fc-event.event-default {
   background-color: var(--bg-raised);
   border: 1px solid var(--border);
+}
+.fc .fc-event.event-completed .fc-event-main {
   color: var(--text);
 }
 
 .fc .fc-event.event-completed {
   background-color: var(--text);
   border: 1px solid var(--text);
-  color: var(--bg);
+}
+
+.fc .fc-event.event-completed .fc-event-main {
+  color: var(--text-inv);
 }

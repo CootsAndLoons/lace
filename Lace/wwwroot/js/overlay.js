@@ -85,11 +85,17 @@ document.getElementById("voice-input-send").addEventListener("click", async func
   var currentDate = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
   var currentTime = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
 
-  var extractResponse = await fetch("http://localhost:8081/api/process", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ input: text, currentDate: currentDate, currentTime: currentTime }),
-  });
+  var extractResponse;
+  try {
+    extractResponse = await fetch("http://localhost:8081/api/process", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ input: text, currentDate: currentDate, currentTime: currentTime }),
+    });
+  } catch (e) {
+    showToastMessage("Model isn't deployed.");
+    return;
+  }
 
   if (!extractResponse.ok) {
     showToastMessage("Failed to process input.");

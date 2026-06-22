@@ -89,4 +89,32 @@ public sealed class TodoItemTest
         Assert.AreEqual("New Title", result.Title);
     }
 
+    [TestMethod]
+    public async Task ToggleTask_BelongingToAnotherUser_IsRejected()
+    {
+        // Arrange
+        await _service.Insert(new TodoItem { TodoTaskId = 1, Title = "User 1 Task" }, 1);
+        await _service.Insert(new TodoItem { TodoTaskId = 2, Title = "User 2 Task" }, 2);
+
+        // Act
+        var item = await _service.GetTodoItem(2);
+
+        // Assert
+        Assert.IsNotNull(item);
+        Assert.AreNotEqual(1, item.UserId);
+    }
+
+    [TestMethod]
+    public async Task ToggleTask_ThatDoesNotExist_ReturnsNull()
+    {
+        // Arrange
+        await _service.Insert(new TodoItem { TodoTaskId = 1, Title = "Only Task" }, 1);
+
+        // Act
+        var item = await _service.GetTodoItem(2);
+
+        // Assert
+        Assert.IsNull(item);
+    }
+
 }

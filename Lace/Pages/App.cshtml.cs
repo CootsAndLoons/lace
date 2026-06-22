@@ -50,9 +50,7 @@ namespace Lace.Pages
 
             if (!ModelState.IsValid)
             {
-                TodoLists = (await _todoListService.GetLists(UserId)).ToList();
-                TodoItems = (await _todoItemServices.GetTasks(UserId)).ToList();
-                return Page();
+                return BadRequest();
             }
 
             await _todoItemServices.Insert(TodoItem, UserId);
